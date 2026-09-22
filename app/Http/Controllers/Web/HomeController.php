@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Models\Article;
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\Store;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -14,7 +16,9 @@ class HomeController extends Controller
         $categories = Category::withCount('products')->orderBy('nama_kategori')->get();
         $produkTerbaru = Product::aktif()->latest()->take(8)->get();
         $produkPopuler = Product::aktif()->where('is_populer', true)->take(8)->get();
+        $beritaTerbaru = Article::terbit()->orderByDesc('tanggal_terbit')->take(3)->get();
+        $toko = Store::aktif()->first();
 
-        return view('web.home', compact('categories', 'produkTerbaru', 'produkPopuler'));
+        return view('web.home', compact('categories', 'produkTerbaru', 'produkPopuler', 'beritaTerbaru', 'toko'));
     }
 }

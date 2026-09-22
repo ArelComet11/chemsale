@@ -4,10 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'ChemSale') — Distributor Bahan Kimia</title>
-    {{-- Bootstrap & Bootstrap Icons dimuat LOKAL (public/vendor/), karena cdnjs.cloudflare.com
-         terbukti diblokir di jaringan user. Google Fonts dibiarkan tetap dari fonts.googleapis.com
-         (domain berbeda dari cdnjs) — kalau ternyata ini juga diblokir, beri tahu saya, saya
-         localkan juga fontnya. --}}
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,6 +26,8 @@
         .site-nav::after { content: ''; display: block; height: 3px; background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 12px); opacity: .55; }
         .brand-mark { width: 40px; height: 40px; border: 1.5px solid var(--ink); border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem; background: var(--paper-raised); }
         .brand-name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: .01em; color: var(--ink) !important; }
+        .nav-link-plain { color: var(--ink); text-decoration: none; font-size: .9rem; font-weight: 500; }
+        .nav-link-plain:hover { color: var(--accent); }
         .nav-pill { border: 1px solid var(--line); border-radius: 999px; padding: .4rem 1rem; font-size: .9rem; color: var(--ink); background: var(--paper-raised); }
         .nav-pill:hover { border-color: var(--ink); }
         .btn-stamp { border: 1.5px solid var(--ink); border-radius: 4px; background: var(--paper-raised); color: var(--ink); font-weight: 600; font-size: .9rem; padding: .45rem 1.1rem; transition: all .15s ease; }
@@ -61,6 +59,8 @@
         .site-footer { border-top: 1px solid var(--line); margin-top: 4rem; }
         .card { border: 1px solid var(--line); border-radius: 10px; }
         .alert { border-radius: 8px; }
+        .user-menu .dropdown-menu { border: 1px solid var(--line); border-radius: 8px; }
+        .user-menu .dropdown-item:hover { background: var(--paper); }
     </style>
 </head>
 <body>
@@ -70,12 +70,45 @@
             <span class="brand-mark">C</span>
             <span class="brand-name fs-5">ChemSale</span>
         </a>
-        <div class="d-flex gap-2 ms-auto">
-            <a href="{{ route('produk.index') }}" class="nav-pill text-decoration-none">Produk</a>
+
+        <div class="d-none d-md-flex gap-4 ms-4">
+            <a href="{{ route('produk.index') }}" class="nav-link-plain">Produk</a>
+            <a href="{{ route('berita.index') }}" class="nav-link-plain">Berita</a>
+            <a href="{{ route('toko.index') }}" class="nav-link-plain">Toko Kami</a>
+        </div>
+
+        <div class="d-flex gap-2 ms-auto align-items-center">
+            <a href="{{ route('produk.index') }}" class="nav-pill text-decoration-none d-md-none">Produk</a>
             @auth
                 <a href="{{ route('cart.index') }}" class="nav-pill text-decoration-none"><i class="bi bi-basket3"></i></a>
-                <a href="{{ route('order.riwayat') }}" class="nav-pill text-decoration-none">Pesanan Saya</a>
-                <a href="{{ route('profile.edit') }}" class="btn-stamp text-decoration-none">{{ Str::limit(auth()->user()->name, 14) }}</a>
+                <a href="{{ route('order.riwayat') }}" class="nav-pill text-decoration-none d-none d-sm-inline-block">Pesanan Saya</a>
+
+                <div class="dropdown user-menu">
+                    <button class="btn-stamp dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        {{ Str::limit(auth()->user()->name, 14) }}
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <a class="dropdown-item d-sm-none" href="{{ route('order.riwayat') }}">
+                                <i class="bi bi-receipt me-2"></i>Pesanan Saya
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="{{ route('profile.edit') }}">
+                                <i class="bi bi-person-circle me-2"></i>Profil Saya
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit" class="dropdown-item text-danger">
+                                    <i class="bi bi-box-arrow-right me-2"></i>Keluar
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
             @else
                 <a href="{{ route('login') }}" class="nav-pill text-decoration-none">Masuk</a>
                 <a href="{{ route('register') }}" class="btn-stamp-fill text-decoration-none">Daftar</a>
@@ -94,9 +127,23 @@
 </main>
 
 <footer class="site-footer">
-    <div class="container py-4 d-flex flex-wrap justify-content-between align-items-center small text-muted">
-        <span class="font-mono">© {{ date('Y') }} CHEMSALE // DISTRIBUTOR BAHAN KIMIA</span>
-        <span>Ditangani dengan standar keselamatan &amp; mutu industri.</span>
+    <div class="container py-4">
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <span class="brand-name">ChemSale</span>
+                <p class="text-muted small mt-2 mb-0">Distributor bahan kimia industri, laboratorium, dan pertanian dengan standar keselamatan dan mutu terjamin.</p>
+            </div>
+            <div class="col-md-3">
+                <div class="small fw-semibold mb-2">Tautan</div>
+                <a href="{{ route('produk.index') }}" class="d-block nav-link-plain small mb-1">Produk</a>
+                <a href="{{ route('berita.index') }}" class="d-block nav-link-plain small mb-1">Berita</a>
+                <a href="{{ route('toko.index') }}" class="d-block nav-link-plain small mb-1">Toko Kami</a>
+            </div>
+        </div>
+        <div class="d-flex flex-wrap justify-content-between align-items-center small text-muted pt-3" style="border-top:1px solid var(--line);">
+            <span class="font-mono">© {{ date('Y') }} CHEMSALE // DISTRIBUTOR BAHAN KIMIA</span>
+            <span>Ditangani dengan standar keselamatan &amp; mutu industri.</span>
+        </div>
     </div>
 </footer>
 

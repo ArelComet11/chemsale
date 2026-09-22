@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\ArticleController as AdminArticleController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -7,17 +8,20 @@ use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\PurchaseOrderController;
 use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\StoreController as AdminStoreController;
 use App\Http\Controllers\Admin\SupplierController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Web\ArticleController;
 use App\Http\Controllers\Web\CartController;
 use App\Http\Controllers\Web\CheckoutController;
 use App\Http\Controllers\Web\HomeController;
 use App\Http\Controllers\Web\ProductController as WebProductController;
+use App\Http\Controllers\Web\StoreController;
 use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Dashboard — WAJIB ADA karena Breeze (AuthenticatedSessionController)
+| Dashboard — WAJIB ADA karena Breeze/AuthenticatedSessionController
 | melakukan redirect()->route('dashboard') setelah login berhasil.
 | Di sini kita alihkan sesuai role: admin/staff -> Admin Panel, customer -> Home.
 |--------------------------------------------------------------------------
@@ -30,9 +34,18 @@ Route::get('/dashboard', function () {
         : redirect()->route('home');
 })->middleware('auth')->name('dashboard');
 
+/*
+|--------------------------------------------------------------------------
+| Website Customer (publik)
+|--------------------------------------------------------------------------
+*/
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/produk', [WebProductController::class, 'index'])->name('produk.index');
 Route::get('/produk/{product:slug}', [WebProductController::class, 'show'])->name('produk.show');
+
+Route::get('/berita', [ArticleController::class, 'index'])->name('berita.index');
+Route::get('/berita/{article:slug}', [ArticleController::class, 'show'])->name('berita.show');
+Route::get('/toko-kami', [StoreController::class, 'index'])->name('toko.index');
 
 Route::middleware('auth')->group(function () {
     Route::get('/keranjang', [CartController::class, 'index'])->name('cart.index');
@@ -86,6 +99,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin_staff'])->gro
     Route::get('laporan', [ReportController::class, 'index'])->name('laporan.index');
     Route::get('laporan/pdf', [ReportController::class, 'exportPdf'])->name('laporan.export.pdf');
     Route::get('laporan/excel', [ReportController::class, 'exportExcel'])->name('laporan.export.excel');
+
+    Route::resource('berita', AdminArticleController::class);
+    Route::resource('toko', AdminStoreController::class);
 });
 
 require __DIR__.'/auth.php';

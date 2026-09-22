@@ -4,19 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Dashboard') - ChemSale Admin</title>
-    {{-- SEMUA aset di bawah ini dimuat LOKAL dari public/vendor/, BUKAN dari CDN.
-         cdnjs.cloudflare.com terbukti diblokir di jaringan/komputer user, jadi
-         seluruh dependency front-end sengaja di-vendor-kan supaya halaman admin
-         bisa jalan tanpa bergantung koneksi internet ke domain luar sama sekali. --}}
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
     <link rel="stylesheet" href="{{ asset('vendor/datatables/dataTables.bootstrap5.min.css') }}">
     <style>
         body { background-color: var(--bs-tertiary-bg); }
-        .sidebar { width: 250px; min-height: 100vh; background: #0f172a; }
+        .sidebar { width: 250px; min-height: 100vh; background: #0f172a; overflow-y: auto; }
         .sidebar .nav-link { color: #cbd5e1; border-radius: .5rem; margin-bottom: 2px; }
         .sidebar .nav-link.active, .sidebar .nav-link:hover { background: #1e40af; color: #fff; }
         .sidebar .brand { color: #fff; font-weight: 700; letter-spacing: .5px; }
+        .sidebar .nav-section-label { color: #64748b; font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; margin: .75rem .5rem .25rem; }
         .main-content { flex: 1; min-width: 0; }
         .card-stat { border: none; border-radius: 1rem; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
         [data-bs-theme="dark"] body { background-color: #0b1220; }
@@ -56,6 +53,14 @@
                 <i class="bi bi-graph-up me-2"></i> Laporan
             </a>
             @endcan
+
+            <div class="nav-section-label">Konten Website</div>
+            <a href="{{ route('admin.berita.index') }}" class="nav-link {{ request()->routeIs('admin.berita.*') ? 'active' : '' }}">
+                <i class="bi bi-newspaper me-2"></i> Berita &amp; Artikel
+            </a>
+            <a href="{{ route('admin.toko.index') }}" class="nav-link {{ request()->routeIs('admin.toko.*') ? 'active' : '' }}">
+                <i class="bi bi-shop me-2"></i> Lokasi Toko
+            </a>
         </nav>
         <div class="mt-auto pt-3 border-top border-secondary-subtle">
             <form method="POST" action="{{ route('logout') }}">
@@ -94,10 +99,6 @@
 <script src="{{ asset('vendor/sweetalert2/sweetalert2.all.min.js') }}"></script>
 <script src="{{ asset('vendor/chartjs/chart.umd.js') }}"></script>
 <script>
-    if (typeof Chart === 'undefined' || typeof Swal === 'undefined' || typeof $ === 'undefined') {
-        console.error('Salah satu aset lokal gagal dimuat. Cek folder public/vendor/ dan pastikan file-nya benar-benar ada di server.');
-    }
-
     const root = document.documentElement;
     const saved = localStorage.getItem('chemsale-theme') || 'light';
     root.setAttribute('data-bs-theme', saved);

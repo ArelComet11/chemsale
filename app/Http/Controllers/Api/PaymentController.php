@@ -6,19 +6,14 @@ use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Services\MidtransService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log; 
+use Illuminate\Support\Facades\Log;
 
 class PaymentController extends Controller
 {
     public function __construct(protected MidtransService $midtrans) {}
 
-    /**
-     * Dipanggil dari halaman detail order (web maupun Flutter) untuk mendapatkan Snap Token.
-     */
     public function createSnapToken(Request $request)
     {
-
-        Log::info('--- PROSES CREATESNAPTOKEN DIMULAI ---', ['request_data' => $request->all()]);
         $data = $request->validate(['order_id' => ['required', 'integer', 'exists:orders,id']]);
 
         $order = Order::with('customer')->findOrFail($data['order_id']);
@@ -36,10 +31,9 @@ class PaymentController extends Controller
     }
 
     /**
-     * Dipanggil dari browser (callback onSuccess/onPending Snap.js) segera setelah
-     * customer selesai bayar. Ini pengganti webhook untuk lokal/development —
-     * di production, webhook (method callback() di bawah) tetap jalan otomatis juga
-     * sebagai lapisan kedua kalau customer keburu menutup browser sebelum sync ini terkirim.
+     * Dipanggil dari browser (callback onSuccess/onPending Snap.js, atau
+     * tombol "Sudah Bayar? Cek Status") segera setelah customer selesai
+     * bayar. Ini pengganti webhook untuk lokal/development.
      */
     public function sync(Request $request)
     {
@@ -50,6 +44,12 @@ class PaymentController extends Controller
 
         $order = $this->midtrans->syncStatus($order);
 
+        Log::info('[Payment/sync] Hasil sync untuk user', [
+            'order_id' => $order->id,
+            'status_order' => $order->status,
+            'status_payment' => $order->latestPayment?->status,
+        ]);
+
         return response()->json([
             'status' => $order->status,
             'payment_status' => $order->latestPayment?->status,
@@ -58,11 +58,13 @@ class PaymentController extends Controller
 
     /**
      * Webhook/callback resmi dari server Midtrans (bukan dari browser customer).
-     * Endpoint ini didaftarkan di dashboard Midtrans: Settings > Configuration > Payment Notification URL
-     * Contoh: https://chemsale.test/api/payment/callback (untuk produksi harus domain publik, bukan .test lokal).
+     * Endpoint publik, tidak pakai auth — diamankan dengan verifikasi
+     * signature_key di masa depan kalau sudah production dengan domain publik.
      */
     public function callback(Request $request)
     {
+        Log::info('[Payment/callback] Webhook diterima dari Midtrans', $request->all());
+
         $this->midtrans->handleNotification($request->all());
 
         return response()->json(['message' => 'OK']);

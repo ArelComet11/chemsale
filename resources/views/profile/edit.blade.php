@@ -43,6 +43,17 @@
     </div>
 
     <div class="col-md-5">
+        <div class="card p-4 mb-4">
+            <h6>Sesi Akun</h6>
+            <p class="text-muted small">Keluar dari akun kamu di perangkat ini.</p>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="btn btn-outline-dark w-100">
+                    <i class="bi bi-box-arrow-right me-1"></i> Keluar (Logout)
+                </button>
+            </form>
+        </div>
+
         <div class="card p-4 border-danger">
             <h6 class="text-danger">Hapus Akun</h6>
             <p class="text-muted small">Setelah akun dihapus, semua data terkait akan hilang secara permanen.</p>
