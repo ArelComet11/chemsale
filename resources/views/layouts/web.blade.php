@@ -34,10 +34,46 @@
         .btn-stamp:hover { background: var(--ink); color: var(--paper); }
         .btn-stamp-fill { border: 1.5px solid var(--ink); border-radius: 4px; background: var(--accent); color: #fff; font-weight: 600; font-size: .9rem; padding: .45rem 1.1rem; transition: all .15s ease; }
         .btn-stamp-fill:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+        /* ===== Hero lama (dipakai halaman selain beranda kalau perlu) ===== */
         .hero-lab { background-color: var(--ink); background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 28px 28px; color: var(--paper); border-radius: 14px; padding: 3.2rem 2.5rem; position: relative; overflow: hidden; }
         .hero-eyebrow { font-family: 'IBM Plex Mono', monospace; letter-spacing: .12em; text-transform: uppercase; font-size: .75rem; color: var(--accent); border: 1px solid rgba(193,122,48,.5); display: inline-block; padding: .25rem .6rem; border-radius: 3px; margin-bottom: 1rem; }
         .hero-lab h1 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 2.6rem; line-height: 1.15; max-width: 620px; }
         .hero-lab p { color: rgba(243,243,238,.75); max-width: 520px; }
+
+        /* ===== BARU: Hero foto besar (gaya landing page) ===== */
+        .hero-photo {
+            position: relative; border-radius: 18px; overflow: hidden; min-height: 460px;
+            display: flex; align-items: center; margin-bottom: -60px; z-index: 1;
+        }
+        .hero-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+        .hero-photo::before {
+            content: ''; position: absolute; inset: 0; z-index: 1;
+            background: linear-gradient(100deg, rgba(16,27,24,.92) 15%, rgba(16,27,24,.55) 55%, rgba(16,27,24,.15) 90%);
+        }
+        .hero-photo-content { position: relative; z-index: 2; padding: 3rem 3rem 5.5rem; color: #fff; max-width: 640px; }
+        .hero-photo-content h1 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 2.6rem; line-height: 1.15; }
+        .hero-photo-content p { color: rgba(255,255,255,.8); }
+        .hero-eyebrow-2 { font-family: 'IBM Plex Mono', monospace; letter-spacing: .12em; text-transform: uppercase; font-size: .75rem; color: #fff; background: var(--accent); display: inline-block; padding: .3rem .7rem; border-radius: 3px; margin-bottom: 1rem; }
+
+        /* ===== BARU: Kartu fitur mengambang di bawah hero ===== */
+        .feature-strip { position: relative; z-index: 3; padding: 0 1rem; }
+        .feature-card {
+            background: var(--paper-raised); border: 1px solid var(--line); border-radius: 14px;
+            padding: 1.5rem 1.25rem; text-align: center; box-shadow: 0 14px 34px rgba(16,27,24,.12);
+            height: 100%; transition: transform .15s ease;
+        }
+        .feature-card:hover { transform: translateY(-4px); }
+        .feature-icon {
+            width: 52px; height: 52px; border-radius: 12px; margin: 0 auto .9rem;
+            display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+            background: rgba(193,122,48,.12); color: var(--accent);
+        }
+        .feature-card h6 { font-family: 'Space Grotesk', sans-serif; font-weight: 600; margin-bottom: .4rem; }
+        .feature-card p { color: var(--muted); font-size: .82rem; margin-bottom: .9rem; }
+        .feature-link { font-size: .78rem; font-weight: 600; color: var(--accent); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: .3rem .9rem; display: inline-block; }
+        .feature-link:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
         .section-head { display: flex; align-items: baseline; gap: .75rem; margin-bottom: 1.25rem; }
         .section-head h2 { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.35rem; margin: 0; }
         .section-head .rule { flex: 1; height: 1px; background: var(--line); }

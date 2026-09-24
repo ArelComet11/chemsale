@@ -2,13 +2,55 @@
 @section('title', 'Beranda')
 
 @section('content')
-<div class="hero-lab mb-5">
-    <span class="hero-eyebrow">Katalog Reagen &amp; Bahan Kimia — 2026</span>
-    <h1>Bahan kimia industri, presisi, dan siap kirim.</h1>
-    <p>Distributor bahan kimia untuk kebutuhan industri, laboratorium, dan pertanian — stok termonitor, spesifikasi lengkap, pembayaran aman lewat Midtrans.</p>
-    <a href="{{ route('produk.index') }}" class="btn-stamp-fill text-decoration-none d-inline-block mt-3">
-        Lihat Katalog Produk <i class="bi bi-arrow-right ms-1"></i>
-    </a>
+{{-- ===== HERO FOTO (gaya landing page) ===== --}}
+<div class="hero-photo">
+    <img src="https://picsum.photos/seed/chemsale-hero/1600/900" alt="ChemSale">
+    <div class="hero-photo-content">
+        <span class="hero-eyebrow-2">Distributor Bahan Kimia Terpercaya</span>
+        <h1>Solusi Bahan Kimia untuk Industri Anda</h1>
+        <p class="mt-2 mb-4">Stok lengkap, spesifikasi jelas, pengiriman aman — dari laboratorium riset hingga kebutuhan produksi skala industri.</p>
+        <a href="{{ route('produk.index') }}" class="btn-stamp-fill text-decoration-none d-inline-block">
+            <i class="bi bi-box-seam me-1"></i> Lihat Katalog Produk
+        </a>
+    </div>
+</div>
+
+{{-- ===== Kartu fitur mengambang ===== --}}
+<div class="feature-strip mb-5">
+    <div class="row g-3">
+        <div class="col-6 col-md-3">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-patch-check"></i></div>
+                <h6>Kualitas Terjamin</h6>
+                <p>Bahan kimia bersertifikat dengan MSDS lengkap.</p>
+                <a href="{{ route('produk.index') }}" class="feature-link">Selengkapnya</a>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-tag"></i></div>
+                <h6>Harga Kompetitif</h6>
+                <p>Harga bersaing untuk pembelian eceran maupun grosir.</p>
+                <a href="{{ route('produk.index') }}" class="feature-link">Selengkapnya</a>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-truck"></i></div>
+                <h6>Pengiriman Aman</h6>
+                <p>Dikemas dan dikirim sesuai standar keselamatan bahan kimia.</p>
+                <a href="{{ route('toko.index') }}" class="feature-link">Selengkapnya</a>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-headset"></i></div>
+                <h6>Respon Cepat</h6>
+                <p>Tim kami siap membantu kebutuhan teknis Anda.</p>
+                <a href="{{ route('toko.index') }}" class="feature-link">Selengkapnya</a>
+            </div>
+        </div>
+    </div>
 </div>
 
 <div class="section-head">
@@ -82,7 +124,6 @@
     @endforelse
 </div>
 
-{{-- ===== BARU: Berita Terbaru ===== --}}
 @if($beritaTerbaru->isNotEmpty())
 <div class="section-head">
     <h2>Berita &amp; Artikel</h2>
@@ -109,7 +150,6 @@
 </div>
 @endif
 
-{{-- ===== BARU: Toko Kami (teaser) ===== --}}
 @if($toko)
 <div class="section-head">
     <h2>Kunjungi Toko Kami</h2>
