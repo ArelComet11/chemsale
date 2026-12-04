@@ -10,8 +10,7 @@
     </style>
 </head>
 <body>
-    <h3>Laporan Penjualan - ChemSale</h3>
-    <p>Dicetak: {{ now()->format('d/m/Y H:i') }}</p>
+    @include('pdf.partials.brand-header', ['docTitle' => 'Laporan Penjualan', 'docSubtitle' => 'Dicetak: '.now()->format('d/m/Y H:i')])
     <table>
         <thead><tr><th>Invoice</th><th>Customer</th><th>Produk</th><th>Total</th><th>Metode Bayar</th><th>Status</th><th>Tanggal</th></tr></thead>
         <tbody>

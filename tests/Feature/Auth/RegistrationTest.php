@@ -1,5 +1,7 @@
 <?php
 
+use Database\Seeders\RoleSeeder;
+
 test('registration screen can be rendered', function () {
     $response = $this->get('/register');
 
@@ -7,6 +9,10 @@ test('registration screen can be rendered', function () {
 });
 
 test('new users can register', function () {
+    $this->seed(RoleSeeder::class);
+
+    $this->seed(\Database\Seeders\RoleSeeder::class);
+
     $response = $this->post('/register', [
         'name' => 'Test User',
         'email' => 'test@example.com',

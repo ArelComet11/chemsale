@@ -1,5 +1,4 @@
 @extends('layouts.web')
-@section('title', 'Beranda')
 
 @section('content')
 {{-- ================= HERO ================= --}}
@@ -12,14 +11,14 @@
     <div class="container-page relative grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-12 lg:py-24">
         <div class="lg:col-span-6 xl:col-span-6">
             <span class="inline-flex animate-fade-up items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-white/90 backdrop-blur">
-                <x-heroicon-m-beaker class="h-4 w-4 text-brand-cyan" /> Bahan Kimia &amp; Perlengkapan Laboratorium
+                <x-heroicon-m-beaker class="h-4 w-4 text-brand-cyan" /> {{ \App\Support\Brand::TAGLINE }}
             </span>
             <h1 class="mt-5 animate-fade-up font-display text-display-md text-white [animation-delay:80ms] sm:text-display-lg xl:text-display-xl">
-                Pasokan bahan kimia yang <span class="text-gradient">tepat, jelas, dan terpercaya</span>
+                Pengadaan bahan kimia &amp; laboratorium, <span class="text-gradient">lebih cerdas bersama Molecora</span>
             </h1>
             <p class="mt-5 max-w-xl animate-fade-up text-base text-white/75 [animation-delay:160ms] sm:text-lg">
-                ChemSale membantu laboratorium, industri, dan institusi menemukan produk kimia dengan informasi
-                spesifikasi yang terstruktur, harga transparan, dan proses pemesanan yang sederhana.
+                {{ \App\Support\Brand::NAME }} membantu laboratorium, industri, dan institusi menemukan bahan kimia serta
+                perlengkapan laboratorium dengan informasi produk yang terstruktur, harga transparan, dan transaksi yang mudah.
             </p>
             <div class="mt-8 flex animate-fade-up flex-wrap gap-3 [animation-delay:240ms]">
                 <a href="{{ route('produk.index') }}" class="btn btn-light btn-lg">
@@ -154,12 +153,12 @@
 <section id="tentang" class="section">
     <div class="container-page grid items-center gap-10 lg:grid-cols-2">
         <div data-reveal>
-            <span class="eyebrow">Tentang ChemSale</span>
-            <h2 class="section-title mt-3">Mitra pengadaan bahan kimia yang modern</h2>
+            <span class="eyebrow">Tentang {{ \App\Support\Brand::NAME }}</span>
+            <h2 class="section-title mt-3">{{ \App\Support\Brand::NAME }} — {{ \App\Support\Brand::TAGLINE }}</h2>
             <p class="mt-4 text-ink-muted">
-                ChemSale adalah platform penjualan bahan kimia dan perlengkapan laboratorium. Kami menyatukan katalog
-                produk, pemesanan, pembayaran, dan pelacakan pesanan dalam satu tempat, sehingga proses pengadaan
-                menjadi lebih cepat dan mudah ditelusuri.
+                Molecora merupakan platform e-commerce dan distribusi bahan kimia serta perlengkapan laboratorium yang
+                mengutamakan kemudahan transaksi, kepercayaan, profesionalisme, dan teknologi. Katalog produk, pemesanan,
+                pembayaran, dan pelacakan pesanan tersedia dalam satu tempat.
             </p>
             <div class="mt-6 flex flex-wrap gap-3">
                 <a href="{{ route('produk.index') }}" class="btn btn-navy">Mulai belanja</a>

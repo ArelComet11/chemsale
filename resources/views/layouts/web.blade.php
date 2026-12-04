@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="#102A43">
-    <meta name="description" content="@yield('meta_description', 'ChemSale — distributor bahan kimia dan perlengkapan laboratorium. Belanja produk kimia secara online dengan pembayaran aman.')">
-    <title>@yield('title', 'Beranda') · ChemSale</title>
+    @include('partials.seo')
 
     @include('partials.head-assets')
 </head>
@@ -19,7 +17,7 @@
 
     <x-ui.flash />
 
-    <main id="konten" class="cs-page min-h-[60vh]">
+    <main id="konten" class="mc-page min-h-[60vh]">
         @if ($errors->any() && ! $__env->hasSection('no_error_summary'))
             <div class="container-page pt-6">
                 <div class="alert alert-danger" role="alert">

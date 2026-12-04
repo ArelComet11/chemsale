@@ -110,9 +110,20 @@ return [
     |
     */
 
+    /*
+    | Tema & template email Markdown — MOLECORA
+    | Template override: resources/views/vendor/mail, tema: html/themes/molecora.css
+    */
+    'markdown' => [
+        'theme' => env('MAIL_MARKDOWN_THEME', 'molecora'),
+        'paths' => [
+            resource_path('views/vendor/mail'),
+        ],
+    ],
+
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
-        'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
+        'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'MOLECORA')),
     ],
 
 ];

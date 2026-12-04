@@ -1,2 +1,2 @@
-{{-- Navigasi Breeze lama digantikan navbar ChemSale --}}
+{{-- Navigasi Breeze lama digantikan navbar MOLECORA --}}
 @include('partials.navbar')

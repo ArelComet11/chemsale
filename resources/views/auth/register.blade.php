@@ -2,7 +2,7 @@
 @section('title', 'Daftar')
 
 @section('content')
-@include('auth.partials.heading', ['title' => 'Buat akun ChemSale', 'subtitle' => 'Daftar untuk mulai memesan bahan kimia secara online.', 'icon' => 'heroicon-o-user-plus'])
+@include('auth.partials.heading', ['title' => 'Buat akun '.\App\Support\Brand::DISPLAY, 'subtitle' => 'Daftar untuk mulai memesan bahan kimia secara online.', 'icon' => 'heroicon-o-user-plus'])
 
 <form method="POST" action="{{ route('register') }}" class="space-y-4" data-loading-on-submit>
     @csrf

@@ -12,7 +12,7 @@
         var d = document.documentElement;
         d.classList.remove('no-js');
         try {
-            var t = localStorage.getItem('cs-theme');
+            var t = localStorage.getItem('mc-theme');
             if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) d.classList.add('dark');
         } catch (e) {}
     })();

@@ -2,7 +2,7 @@
 @section('title', 'Kontak & Lokasi Toko')
 
 @section('content')
-<x-ui.page-header title="Kontak & Lokasi Toko" :subtitle="$stores->count().' lokasi toko ChemSale siap melayani Anda.'" :crumbs="['Kontak' => null]" />
+<x-ui.page-header title="Kontak & Lokasi Toko" :subtitle="$stores->count().' lokasi toko '.\App\Support\Brand::NAME.' siap melayani Anda.'" :crumbs="['Kontak' => null]" />
 
 <div id="kontak" class="container-page space-y-6 py-10">
     @forelse ($stores as $store)

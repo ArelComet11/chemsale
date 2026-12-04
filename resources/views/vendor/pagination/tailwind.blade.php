@@ -1,4 +1,4 @@
-{{-- Pagination bergaya ChemSale (menggantikan bawaan Laravel) --}}
+{{-- Pagination bergaya MOLECORA (menggantikan bawaan Laravel) --}}
 @if ($paginator->hasPages())
     <nav role="navigation" aria-label="Navigasi halaman" class="flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
         <p class="text-sm text-ink-muted">

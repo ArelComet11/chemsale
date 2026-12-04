@@ -1,9 +1,9 @@
 /*
 |--------------------------------------------------------------------------
-| ChemSale Design System
+| MOLECORA Design System
 |--------------------------------------------------------------------------
 | Satu sumber gaya untuk seluruh website customer (Tailwind v3 + komponen).
-| Panel admin Filament memakai token yang sama di public/css/chemsale-admin.css.
+| Panel admin Filament memakai token yang sama di public/css/molecora-admin.css.
 |
 | Token warna disimpan sebagai kanal RGB agar bisa dipakai dengan opacity Tailwind
 | (mis. bg-surface/80). Nilai berganti otomatis ketika <html class="dark">.
@@ -16,58 +16,58 @@
 @layer base {
     :root {
         /* Brand */
-        --cs-navy: 16 42 67;          /* #102A43 */
-        --cs-navy-deep: 11 31 51;     /* #0B1F33 */
-        --cs-blue: 22 119 184;        /* #1677B8 */
-        --cs-cyan: 22 184 201;        /* #16B8C9 */
+        --mc-navy: 16 42 67;          /* #102A43 */
+        --mc-navy-deep: 11 31 51;     /* #0B1F33 */
+        --mc-blue: 22 119 184;        /* #1677B8 */
+        --mc-cyan: 22 184 201;        /* #16B8C9 */
 
         /* Semantik — light */
-        --cs-canvas: 245 248 252;     /* #F5F8FC */
-        --cs-surface: 255 255 255;
-        --cs-surface-2: 240 245 250;
-        --cs-heading: 16 42 67;       /* #102A43 */
-        --cs-ink: 36 59 83;           /* #243B53 */
-        --cs-ink-muted: 82 103 127;   /* #52677F — #627D98 digelapkan sedikit agar kontras teks kecil >= 4.5:1 */
-        --cs-line: 226 232 240;       /* #E2E8F0 */
-        --cs-accent: 22 119 184;      /* #1677B8 */
-        --cs-accent-soft: 231 249 252;/* #E7F9FC */
-        --cs-success-soft: 225 245 236;
-        --cs-warning-soft: 253 242 222;
-        --cs-danger-soft: 252 231 231;
+        --mc-canvas: 245 248 252;     /* #F5F8FC */
+        --mc-surface: 255 255 255;
+        --mc-surface-2: 240 245 250;
+        --mc-heading: 16 42 67;       /* #102A43 */
+        --mc-ink: 36 59 83;           /* #243B53 */
+        --mc-ink-muted: 82 103 127;   /* #52677F — #627D98 digelapkan sedikit agar kontras teks kecil >= 4.5:1 */
+        --mc-line: 226 232 240;       /* #E2E8F0 */
+        --mc-accent: 22 119 184;      /* #1677B8 */
+        --mc-accent-soft: 231 249 252;/* #E7F9FC */
+        --mc-success-soft: 225 245 236;
+        --mc-warning-soft: 253 242 222;
+        --mc-danger-soft: 252 231 231;
         /* Warna teks status (kontras AA di atas putih & soft) */
-        --cs-success-ink: 14 122 78;   /* #0E7A4E */
-        --cs-warning-ink: 138 84 16;   /* #8A5410 */
-        --cs-danger-ink: 181 52 52;    /* #B53434 */
+        --mc-success-ink: 14 122 78;   /* #0E7A4E */
+        --mc-warning-ink: 138 84 16;   /* #8A5410 */
+        --mc-danger-ink: 181 52 52;    /* #B53434 */
 
         /* Spacing & radius & motion */
-        --cs-radius-sm: .5rem;
-        --cs-radius: .875rem;
-        --cs-radius-lg: 1.125rem;
-        --cs-ease: cubic-bezier(.2, .7, .2, 1);
-        --cs-fast: 150ms;
-        --cs-base: 250ms;
-        --cs-slow: 600ms;
-        --cs-nav-h: 4.5rem;
+        --mc-radius-sm: .5rem;
+        --mc-radius: .875rem;
+        --mc-radius-lg: 1.125rem;
+        --mc-ease: cubic-bezier(.2, .7, .2, 1);
+        --mc-fast: 150ms;
+        --mc-base: 250ms;
+        --mc-slow: 600ms;
+        --mc-nav-h: 4.5rem;
 
         color-scheme: light;
     }
 
     .dark {
-        --cs-canvas: 13 26 40;        /* #0D1A28 — tidak hitam pekat */
-        --cs-surface: 19 37 56;       /* #132538 */
-        --cs-surface-2: 25 46 68;
-        --cs-heading: 241 246 251;
-        --cs-ink: 210 222 235;
-        --cs-ink-muted: 150 170 192;
-        --cs-line: 38 62 88;
-        --cs-accent: 63 199 214;      /* cyan lebih terang untuk kontras di gelap */
-        --cs-accent-soft: 20 58 76;
-        --cs-success-soft: 17 58 46;
-        --cs-warning-soft: 66 50 20;
-        --cs-danger-soft: 70 30 34;
-        --cs-success-ink: 74 214 150;
-        --cs-warning-ink: 246 196 110;
-        --cs-danger-ink: 245 128 128;
+        --mc-canvas: 13 26 40;        /* #0D1A28 — tidak hitam pekat */
+        --mc-surface: 19 37 56;       /* #132538 */
+        --mc-surface-2: 25 46 68;
+        --mc-heading: 241 246 251;
+        --mc-ink: 210 222 235;
+        --mc-ink-muted: 150 170 192;
+        --mc-line: 38 62 88;
+        --mc-accent: 63 199 214;      /* cyan lebih terang untuk kontras di gelap */
+        --mc-accent-soft: 20 58 76;
+        --mc-success-soft: 17 58 46;
+        --mc-warning-soft: 66 50 20;
+        --mc-danger-soft: 70 30 34;
+        --mc-success-ink: 74 214 150;
+        --mc-warning-ink: 246 196 110;
+        --mc-danger-ink: 245 128 128;
 
         color-scheme: dark;
     }
@@ -75,7 +75,7 @@
     html {
         -webkit-tap-highlight-color: transparent;
         scroll-behavior: smooth;
-        scroll-padding-top: calc(var(--cs-nav-h) + 1rem);
+        scroll-padding-top: calc(var(--mc-nav-h) + 1rem);
     }
 
     body {
@@ -93,7 +93,7 @@
         @apply outline-none ring-2 ring-brand-cyan ring-offset-2 ring-offset-canvas;
     }
 
-    ::selection { background: rgb(var(--cs-cyan) / .22); }
+    ::selection { background: rgb(var(--mc-cyan) / .22); }
 
     [x-cloak] { display: none !important; }
 
@@ -219,7 +219,7 @@
     .skeleton::after {
         content: '';
         @apply absolute inset-0 -translate-x-full;
-        background: linear-gradient(90deg, transparent, rgb(var(--cs-surface) / .7), transparent);
+        background: linear-gradient(90deg, transparent, rgb(var(--mc-surface) / .7), transparent);
         animation: shimmer 1.4s infinite;
     }
 
@@ -261,53 +261,53 @@
 |--------------------------------------------------------------------------
 | Animation system
 |--------------------------------------------------------------------------
-| - Fade-in halaman (body.cs-ready)
+| - Fade-in halaman (body.mc-ready)
 | - Scroll reveal: [data-reveal] (+ [data-reveal-stagger] pada parent)
 | - Page loader dengan logo
 | Semua dinonaktifkan pada prefers-reduced-motion.
 */
 @keyframes shimmer { 100% { transform: translateX(100%); } }
-@keyframes cs-fade-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes cs-spin { to { transform: rotate(360deg); } }
-@keyframes cs-loader-out { to { opacity: 0; visibility: hidden; } }
+@keyframes mc-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mc-spin { to { transform: rotate(360deg); } }
+@keyframes mc-loader-out { to { opacity: 0; visibility: hidden; } }
 
-.cs-page { animation: cs-fade-in .45s var(--cs-ease) both; }
+.mc-page { animation: mc-fade-in .45s var(--mc-ease) both; }
 
-.cs-reveal [data-reveal] {
+.mc-reveal [data-reveal] {
     opacity: 0;
     transform: translateY(18px);
-    transition: opacity .7s var(--cs-ease), transform .7s var(--cs-ease);
+    transition: opacity .7s var(--mc-ease), transform .7s var(--mc-ease);
     transition-delay: var(--reveal-delay, 0ms);
     will-change: opacity, transform;
 }
-.cs-reveal [data-reveal].is-visible { opacity: 1; transform: none; }
+.mc-reveal [data-reveal].is-visible { opacity: 1; transform: none; }
 /* Tanpa JS atau sebelum reveal siap: semua tetap terlihat */
 .no-js [data-reveal] { opacity: 1; transform: none; }
 
 /* Page loader — muncul hanya bila halaman lambat (>350ms), auto-hilang sebagai pengaman */
-.cs-loader {
+.mc-loader {
     position: fixed; inset: 0; z-index: 100;
     display: grid; place-items: center;
-    background: rgb(var(--cs-canvas));
+    background: rgb(var(--mc-canvas));
     opacity: 0; visibility: hidden;
-    transition: opacity .35s var(--cs-ease), visibility .35s;
-    animation: cs-loader-out .01s 4s forwards;
+    transition: opacity .35s var(--mc-ease), visibility .35s;
+    animation: mc-loader-out .01s 4s forwards;
 }
-.cs-loader.is-active { opacity: 1; visibility: visible; }
-.cs-loader-ring {
+.mc-loader.is-active { opacity: 1; visibility: visible; }
+.mc-loader-ring {
     width: 64px; height: 64px; border-radius: 9999px;
-    border: 3px solid rgb(var(--cs-line));
-    border-top-color: rgb(var(--cs-cyan));
-    border-right-color: rgb(var(--cs-blue));
-    animation: cs-spin .9s linear infinite;
+    border: 3px solid rgb(var(--mc-line));
+    border-top-color: rgb(var(--mc-cyan));
+    border-right-color: rgb(var(--mc-blue));
+    animation: mc-spin .9s linear infinite;
 }
 
 /* Progress bar tipis di atas halaman saat navigasi/submit */
-.cs-progress {
+.mc-progress {
     position: fixed; top: 0; left: 0; z-index: 101; height: 3px; width: 0;
     background: linear-gradient(90deg, #1677B8, #16B8C9);
     box-shadow: 0 0 10px rgb(22 184 201 / .6);
-    transition: width .4s var(--cs-ease), opacity .3s;
+    transition: width .4s var(--mc-ease), opacity .3s;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -317,6 +317,6 @@
         transition-duration: .01ms !important;
         scroll-behavior: auto !important;
     }
-    .cs-reveal [data-reveal],
+    .mc-reveal [data-reveal],
     [data-reveal] { opacity: 1; transform: none; }
 }

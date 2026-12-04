@@ -1,0 +1,10 @@
+{
+    "name": "MOLECORA — Chemical & Laboratory Supplies",
+    "short_name": "MOLECORA",
+    "description": "Chemical & Laboratory Supplies",
+    "start_url": "/",
+    "display": "browser",
+    "background_color": "#F5F8FC",
+    "theme_color": "#102A43",
+    "lang": "id"
+}

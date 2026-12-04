@@ -1,30 +1,33 @@
 {{--
-    Logo ChemSale untuk panel Filament.
-    Dua varian dirender; CSS (public/css/chemsale-admin.css) memilih yang tepat:
-    - .cs-logo-on-light : topbar / halaman login (background terang)
-    - .cs-logo-on-dark  : sidebar navy & dark mode
+    Logo MOLECORA untuk panel Filament (sidebar, topbar, halaman login).
+    Dua varian dirender; CSS (public/css/molecora-admin.css) memilih yang tepat:
+    - .mc-logo-on-light : topbar / halaman login (background terang)
+    - .mc-logo-on-dark  : sidebar navy & dark mode
 --}}
+@use('App\Support\Brand')
 @php
-    $light = \App\Support\Brand::logo();
-    $dark = \App\Support\Brand::logo(onDark: true);
-    $mark = \App\Support\Brand::mark();
+    $light = Brand::logo();
+    $dark = Brand::logo(onDark: true);
 @endphp
-<span class="cs-brand">
-    <span class="cs-logo-on-light">
+<span class="mc-brand">
+    <span class="mc-logo-on-light">
         @if ($light)
-            <img src="{{ $light }}" alt="ChemSale" class="cs-brand-img">
+            <img src="{{ $light }}" alt="{{ Brand::NAME }}" class="mc-brand-img">
         @else
-            <span class="cs-brand-text">ChemSale</span>
+            <span class="mc-brand-placeholder">
+                <span class="mc-brand-text">{{ Brand::NAME }}</span>
+                <span class="mc-brand-tagline">{{ Brand::TAGLINE }}</span>
+            </span>
         @endif
     </span>
-    <span class="cs-logo-on-dark">
+    <span class="mc-logo-on-dark">
         @if ($dark)
-            <img src="{{ $dark }}" alt="ChemSale" class="cs-brand-img">
+            <img src="{{ $dark }}" alt="{{ Brand::NAME }}" class="mc-brand-img">
         @else
-            <span class="cs-brand-text">ChemSale</span>
+            <span class="mc-brand-placeholder">
+                <span class="mc-brand-text">{{ Brand::NAME }}</span>
+                <span class="mc-brand-tagline">{{ Brand::TAGLINE }}</span>
+            </span>
         @endif
     </span>
-    @if ($mark)
-        <img src="{{ $mark }}" alt="" aria-hidden="true" class="cs-brand-mark">
-    @endif
 </span>

@@ -34,7 +34,7 @@
             <div class="prose-cs mt-8" data-reveal>{{ $article->konten }}</div>
         </div>
 
-        <aside class="lg:sticky lg:top-[calc(var(--cs-nav-h)+1.5rem)] lg:self-start">
+        <aside class="lg:sticky lg:top-[calc(var(--mc-nav-h)+1.5rem)] lg:self-start">
             <h2 class="text-base">Artikel lainnya</h2>
             <ul class="mt-4 space-y-4">
                 @forelse ($terbaru as $t)
@@ -53,7 +53,7 @@
             </ul>
             <a href="{{ route('produk.index') }}" class="mt-8 block rounded-2xl bg-brand-gradient p-5 text-white shadow-lift">
                 <p class="font-display text-lg font-bold">Butuh bahan kimia?</p>
-                <p class="mt-1 text-sm text-white/75">Jelajahi katalog produk ChemSale.</p>
+                <p class="mt-1 text-sm text-white/75">Jelajahi katalog produk {{ \App\Support\Brand::NAME }}.</p>
                 <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold">Lihat katalog <x-heroicon-m-arrow-right class="h-4 w-4" /></span>
             </a>
         </aside>

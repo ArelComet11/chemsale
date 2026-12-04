@@ -3,13 +3,33 @@
 namespace App\Exports;
 
 use App\Models\Order;
+use App\Support\Brand;
 use Illuminate\Database\Eloquent\Builder;
 use Maatwebsite\Excel\Concerns\FromQuery;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
+use Maatwebsite\Excel\Concerns\WithProperties;
+use Maatwebsite\Excel\Concerns\WithTitle;
 
-class ReportExport implements FromQuery, WithHeadings, WithMapping
+class ReportExport implements FromQuery, WithHeadings, WithMapping, WithProperties, WithTitle
 {
+    /** Metadata file Excel (Properties) dengan identitas MOLECORA. */
+    public function properties(): array
+    {
+        return [
+            'creator' => Brand::NAME,
+            'lastModifiedBy' => Brand::NAME,
+            'company' => Brand::NAME,
+            'title' => 'Laporan Penjualan — '.Brand::NAME,
+            'description' => Brand::NAME.' | '.Brand::TAGLINE,
+        ];
+    }
+
+    public function title(): string
+    {
+        return 'Laporan Penjualan';
+    }
+
     public function __construct(protected array $filters = []) {}
 
     public function query(): Builder

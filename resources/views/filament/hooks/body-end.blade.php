@@ -5,14 +5,14 @@
 --}}
 <script>
 (function () {
-    if (window.__csAdminBooted) return;
-    window.__csAdminBooted = true;
+    if (window.__mcAdminBooted) return;
+    window.__mcAdminBooted = true;
 
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function animate(el) {
-        if (el.dataset.csCounted) return;
-        el.dataset.csCounted = '1';
+        if (el.dataset.mcCounted) return;
+        el.dataset.mcCounted = '1';
         var text = (el.textContent || '').trim();
         var match = text.match(/^(\D*?)([\d.]+)(\D*)$/);
         if (reduce || !match) return;

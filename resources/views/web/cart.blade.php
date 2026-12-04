@@ -75,7 +75,7 @@
             </ul>
 
             <aside>
-                <div class="card card-body lg:sticky lg:top-[calc(var(--cs-nav-h)+1.5rem)]">
+                <div class="card card-body lg:sticky lg:top-[calc(var(--mc-nav-h)+1.5rem)]">
                     <h2 class="text-lg">Ringkasan</h2>
                     <dl class="mt-4 space-y-2.5 text-sm">
                         <div class="flex justify-between"><dt class="text-ink-muted">Subtotal ({{ $items->sum('qty') }} item)</dt><dd class="font-semibold text-heading"><x-ui.price :value="$total" /></dd></div>

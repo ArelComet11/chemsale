@@ -12,8 +12,7 @@
     </style>
 </head>
 <body>
-    <h2>PURCHASE ORDER</h2>
-    <p>ChemSale — Distributor Bahan Kimia</p>
+    @include('pdf.partials.brand-header', ['docTitle' => 'PURCHASE ORDER', 'docSubtitle' => $purchaseOrder->nomor_po])
     <table style="border:none;">
         <tr style="border:none;">
             <td style="border:none;width:50%;">

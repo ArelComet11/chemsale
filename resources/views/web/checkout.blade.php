@@ -97,7 +97,7 @@
 
         {{-- Ringkasan --}}
         <aside>
-            <div class="card card-body lg:sticky lg:top-[calc(var(--cs-nav-h)+1.5rem)]">
+            <div class="card card-body lg:sticky lg:top-[calc(var(--mc-nav-h)+1.5rem)]">
                 <h2 class="text-lg">Ringkasan pesanan</h2>
                 <ul class="mt-4 max-h-72 space-y-3 overflow-y-auto pr-1">
                     @foreach ($items as $item)

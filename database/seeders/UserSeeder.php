@@ -11,8 +11,9 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        $admin = User::firstOrCreate(
-            ['email' => 'admin@chemsale.test'],
+        // Akun lama (@chemsale.test) dipakai bila sudah ada, agar seeder tidak membuat akun ganda.
+        $admin = User::where('email', 'admin@chemsale.test')->first() ?? User::firstOrCreate(
+            ['email' => 'admin@molecora.test'],
             [
                 'name' => 'Administrator',
                 'password' => Hash::make('password'),
@@ -22,8 +23,9 @@ class UserSeeder extends Seeder
         );
         $admin->assignRole('admin');
 
-        $staff = User::firstOrCreate(
-            ['email' => 'staff@chemsale.test'],
+        // Akun lama (@chemsale.test) dipakai bila sudah ada, agar seeder tidak membuat akun ganda.
+        $staff = User::where('email', 'staff@chemsale.test')->first() ?? User::firstOrCreate(
+            ['email' => 'staff@molecora.test'],
             [
                 'name' => 'Staff Gudang',
                 'password' => Hash::make('password'),
@@ -33,8 +35,9 @@ class UserSeeder extends Seeder
         );
         $staff->assignRole('staff');
 
-        $customerUser = User::firstOrCreate(
-            ['email' => 'customer@chemsale.test'],
+        // Akun lama (@chemsale.test) dipakai bila sudah ada, agar seeder tidak membuat akun ganda.
+        $customerUser = User::where('email', 'customer@chemsale.test')->first() ?? User::firstOrCreate(
+            ['email' => 'customer@molecora.test'],
             [
                 'name' => 'Budi Santoso',
                 'password' => Hash::make('password'),

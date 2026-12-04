@@ -2,7 +2,7 @@ import defaultTheme from 'tailwindcss/defaultTheme';
 import forms from '@tailwindcss/forms';
 
 /**
- * ChemSale Design System — Tailwind tokens.
+ * MOLECORA Design System — Tailwind tokens.
  *
  * Warna "semantik" (canvas, surface, ink, line, …) dibaca dari CSS variable yang
  * didefinisikan di resources/css/app.css, sehingga otomatis berganti saat dark mode
@@ -10,7 +10,7 @@ import forms from '@tailwindcss/forms';
  *
  * @type {import('tailwindcss').Config}
  */
-const token = (name) => `rgb(var(--cs-${name}) / <alpha-value>)`;
+const token = (name) => `rgb(var(--mc-${name}) / <alpha-value>)`;
 
 export default {
     darkMode: 'class',

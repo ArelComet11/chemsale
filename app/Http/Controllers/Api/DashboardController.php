@@ -36,7 +36,11 @@ class DashboardController extends Controller
                 'total_terjual' => (int) $item->total_qty,
             ]);
 
-        $grafik = Order::selectRaw("DATE_FORMAT(tanggal, '%Y-%m') as bulan, SUM(total) as total")
+        $monthExpr = DB::connection()->getDriverName() === 'sqlite'
+            ? "strftime('%Y-%m', tanggal)"
+            : "DATE_FORMAT(tanggal, '%Y-%m')";
+
+        $grafik = Order::selectRaw("{$monthExpr} as bulan, SUM(total) as total")
             ->whereIn('status', ['paid', 'packing', 'dikirim', 'selesai'])
             ->where('tanggal', '>=', now()->subMonths(11)->startOfMonth())
             ->groupBy('bulan')

@@ -30,12 +30,12 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->profile()
-            ->brandName('ChemSale')
+            ->brandName(Brand::NAME)
             ->brandLogo(fn () => view('filament.brand-logo'))
             ->brandLogoHeight('2.25rem')
             ->favicon(Brand::favicon())
             ->colors([
-                // Palet ChemSale — lihat juga resources/css/app.css (website) & public/css/chemsale-admin.css
+                // Palet MOLECORA — lihat juga resources/css/app.css (website) & public/css/molecora-admin.css
                 'primary' => [
                     50 => '#EAF6FD', 100 => '#D3ECFA', 200 => '#A9D8F4', 300 => '#73BDEA', 400 => '#3C9DD8',
                     500 => '#1E88C8', 600 => '#1677B8', 700 => '#125F95', 800 => '#124F7A', 900 => '#133F60', 950 => '#0B2740',
@@ -65,7 +65,7 @@ class AdminPanelProvider extends PanelProvider
                 NavigationGroup::make('Laporan'),
                 NavigationGroup::make('Sistem'),
             ])
-            // Tema ChemSale: font heading, stylesheet admin, dan animasi ringan.
+            // Tema MOLECORA: font heading, stylesheet admin, dan animasi ringan.
             ->renderHook(PanelsRenderHook::HEAD_END, fn (): string => view('filament.hooks.head')->render())
             ->renderHook(PanelsRenderHook::BODY_END, fn (): string => view('filament.hooks.body-end')->render())
             ->renderHook(PanelsRenderHook::AUTH_LOGIN_FORM_BEFORE, fn (): string => view('filament.hooks.login-intro')->render())

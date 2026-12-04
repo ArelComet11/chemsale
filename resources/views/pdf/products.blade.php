@@ -11,8 +11,7 @@
     </style>
 </head>
 <body>
-    <h3>Daftar Produk - ChemSale</h3>
-    <p>Dicetak: {{ now()->format('d/m/Y H:i') }}</p>
+    @include('pdf.partials.brand-header', ['docTitle' => 'Daftar Produk', 'docSubtitle' => 'Dicetak: '.now()->format('d/m/Y H:i')])
     <table>
         <thead>
             <tr><th>#</th><th>Kode</th><th>Nama Produk</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Status</th></tr>

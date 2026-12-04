@@ -26,7 +26,10 @@ return new class extends Migration
             $table->softDeletes();
 
             $table->index(['status', 'category_id']);
-            $table->fullText(['nama_produk', 'deskripsi']);
+
+            if (Schema::getConnection()->getDriverName() !== 'sqlite') {
+                $table->fullText(['nama_produk', 'deskripsi']);
+            }
         });
     }
 

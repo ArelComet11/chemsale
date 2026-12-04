@@ -1,5 +1,5 @@
 /**
- * ChemSale — interaksi website customer.
+ * MOLECORA — interaksi website customer.
  * Ringan & tanpa library tambahan selain Alpine.js (sudah ada di project).
  *
  *  - Alpine store: theme (dark mode), toast
@@ -24,7 +24,7 @@ document.addEventListener('alpine:init', () => {
             this.dark = !this.dark;
             document.documentElement.classList.toggle('dark', this.dark);
             try {
-                localStorage.setItem('cs-theme', this.dark ? 'dark' : 'light');
+                localStorage.setItem('mc-theme', this.dark ? 'dark' : 'light');
             } catch (e) {
                 /* storage tidak tersedia — abaikan */
             }
@@ -90,7 +90,7 @@ function initReveal() {
         return;
     }
 
-    document.documentElement.classList.add('cs-reveal');
+    document.documentElement.classList.add('mc-reveal');
 
     const revealInView = (observer) => {
         const thresholdY = window.innerHeight + 40;
@@ -166,7 +166,7 @@ function initCounters() {
 /* Loader, progress bar, tombol loading                                 */
 /* ------------------------------------------------------------------ */
 function startProgress() {
-    const bar = document.getElementById('cs-progress');
+    const bar = document.getElementById('mc-progress');
     if (!bar) return;
     bar.style.opacity = '1';
     bar.style.width = '35%';
@@ -175,7 +175,7 @@ function startProgress() {
 }
 
 function initLoaders() {
-    const loader = document.getElementById('cs-loader');
+    const loader = document.getElementById('mc-loader');
     if (loader) loader.classList.remove('is-active');
 
     // Progress bar saat berpindah halaman via link internal.
@@ -208,7 +208,7 @@ function initLoaders() {
     // Saat kembali via tombol Back (bfcache), reset state.
     window.addEventListener('pageshow', (e) => {
         if (!e.persisted) return;
-        const bar = document.getElementById('cs-progress');
+        const bar = document.getElementById('mc-progress');
         if (bar) { bar.style.width = '0'; bar.style.opacity = '0'; }
         document.querySelectorAll('[data-loading]').forEach((el) => {
             el.removeAttribute('data-loading');

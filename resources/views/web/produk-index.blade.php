@@ -22,7 +22,7 @@
             </button>
 
             <form id="filter-panel" method="GET" action="{{ route('produk.index') }}" data-skeleton-target="#product-grid"
-                  class="card mt-3 hidden space-y-5 p-5 lg:sticky lg:top-[calc(var(--cs-nav-h)+1.5rem)] lg:mt-0 lg:block"
+                  class="card mt-3 hidden space-y-5 p-5 lg:sticky lg:top-[calc(var(--mc-nav-h)+1.5rem)] lg:mt-0 lg:block"
                   :class="filters && '!block animate-fade-up'"
                   x-data="autoSubmit(550)">
                 <div>

@@ -22,7 +22,7 @@ class Dashboard extends BaseDashboard
 {
     use HasFiltersForm;
 
-    protected static ?string $title = 'Dashboard ChemSale';
+    protected static ?string $title = 'Dashboard MOLECORA';
 
     public static function canAccess(): bool
     {

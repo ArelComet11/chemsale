@@ -14,11 +14,11 @@ class BeritaTokoSeeder extends Seeder
         $admin = User::where('role', 'admin')->first();
 
         Article::firstOrCreate(
-            ['judul' => 'ChemSale Resmi Meluncurkan Platform Penjualan Bahan Kimia Online'],
+            ['judul' => 'Molecora Resmi Meluncurkan Platform Penjualan Bahan Kimia Online'],
             [
-                'slug' => 'chemsale-resmi-meluncurkan-platform-online',
+                'slug' => 'molecora-resmi-meluncurkan-platform-online',
                 'ringkasan' => 'Kini pelanggan dapat memesan bahan kimia industri, laboratorium, dan pertanian secara daring dengan proses yang lebih cepat dan transparan.',
-                'konten' => "Kami dengan bangga mengumumkan peluncuran platform penjualan online ChemSale, yang dirancang khusus untuk memudahkan pelanggan industri, laboratorium, dan pertanian dalam memperoleh bahan kimia berkualitas.\n\nMelalui platform ini, pelanggan dapat menelusuri katalog produk lengkap dengan spesifikasi teknis, memeriksa ketersediaan stok secara real-time, dan melakukan pembayaran secara aman melalui integrasi Midtrans.\n\nKami berkomitmen untuk terus meningkatkan layanan demi kenyamanan seluruh pelanggan setia ChemSale.",
+                'konten' => "Kami dengan bangga mengumumkan peluncuran platform penjualan online Molecora, yang dirancang khusus untuk memudahkan pelanggan industri, laboratorium, dan pertanian dalam memperoleh bahan kimia berkualitas.\n\nMelalui platform ini, pelanggan dapat menelusuri katalog produk lengkap dengan spesifikasi teknis, memeriksa ketersediaan stok secara real-time, dan melakukan pembayaran secara aman melalui integrasi Midtrans.\n\nKami berkomitmen untuk terus meningkatkan layanan demi kenyamanan seluruh pelanggan setia Molecora.",
                 'user_id' => $admin?->id,
                 'tanggal_terbit' => now()->subDays(3),
                 'status' => 'terbit',
@@ -38,7 +38,7 @@ class BeritaTokoSeeder extends Seeder
         );
 
         Store::firstOrCreate(
-            ['nama_toko' => 'ChemSale Store — Medan'],
+            ['nama_toko' => 'Molecora Store — Medan'],
             [
                 'alamat' => 'Jl. Industri Kimia No. 10',
                 'kota' => 'Medan',

@@ -19,9 +19,9 @@
         class="sticky top-0 z-50">
     <div class="border-b transition duration-250"
          :class="scrolled ? 'border-line bg-surface/85 shadow-nav backdrop-blur-xl' : 'border-transparent bg-surface/70 backdrop-blur-md'">
-        <nav class="container-page flex h-[var(--cs-nav-h)] items-center gap-3" aria-label="Navigasi utama">
+        <nav class="container-page flex h-[var(--mc-nav-h)] items-center gap-3" aria-label="Navigasi utama">
             {{-- Logo --}}
-            <a href="{{ route('home') }}" class="mr-2 flex items-center rounded-lg" aria-label="ChemSale — Beranda">
+            <a href="{{ route('home') }}" class="mr-2 flex items-center rounded-lg" aria-label="{{ \App\Support\Brand::NAME }} — Beranda">
                 <x-brand.logo height="h-9" />
             </a>
 
@@ -141,11 +141,11 @@
 
     {{-- Menu mobile --}}
     <div x-cloak x-show="open" class="lg:hidden" id="mobile-menu">
-        <div x-show="open" x-transition.opacity.duration.200ms class="fixed inset-0 top-[var(--cs-nav-h)] bg-navy-deep/40 backdrop-blur-sm" @click="open = false"></div>
+        <div x-show="open" x-transition.opacity.duration.200ms class="fixed inset-0 top-[var(--mc-nav-h)] bg-navy-deep/40 backdrop-blur-sm" @click="open = false"></div>
         <div x-show="open"
              x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 -translate-y-3" x-transition:enter-end="opacity-100 translate-y-0"
              x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0 -translate-y-3"
-             class="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--cs-nav-h))] overflow-y-auto border-b border-line bg-surface shadow-lift">
+             class="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--mc-nav-h))] overflow-y-auto border-b border-line bg-surface shadow-lift">
             <div class="container-page space-y-4 py-5 safe-bottom">
                 <form action="{{ route('produk.index') }}" method="GET" role="search">
                     <label for="m-search" class="sr-only">Cari produk</label>

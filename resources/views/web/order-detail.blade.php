@@ -108,7 +108,7 @@
 
         {{-- Ringkasan & pembayaran --}}
         <aside class="space-y-6">
-            <div class="card card-body lg:sticky lg:top-[calc(var(--cs-nav-h)+1.5rem)]">
+            <div class="card card-body lg:sticky lg:top-[calc(var(--mc-nav-h)+1.5rem)]">
                 <h2 class="text-lg">Ringkasan pembayaran</h2>
                 <dl class="mt-4 space-y-2.5 text-sm">
                     <div class="flex justify-between"><dt class="text-ink-muted">Subtotal</dt><dd class="font-semibold text-heading"><x-ui.price :value="$order->subtotal" /></dd></div>

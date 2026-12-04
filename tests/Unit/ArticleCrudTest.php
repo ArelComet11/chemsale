@@ -6,10 +6,8 @@ use App\Filament\Resources\Articles\Pages\ListArticles;
 use App\Models\Article;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -22,25 +20,7 @@ beforeEach(function () {
     Artisan::call('migrate', ['--path' => 'database/migrations/0001_01_01_000000_create_users_table.php']);
     Artisan::call('migrate', ['--path' => 'database/migrations/2026_01_10_000000_create_permission_tables.php']);
     Artisan::call('migrate', ['--path' => 'database/migrations/2026_01_11_000000_create_categories_table.php']);
-
-    Schema::create('products', function (Blueprint $table) {
-        $table->id();
-        $table->foreignId('category_id')->constrained('categories');
-        $table->string('kode_produk')->unique();
-        $table->string('nama_produk');
-        $table->string('slug')->unique();
-        $table->longText('deskripsi')->nullable();
-        $table->longText('spesifikasi')->nullable();
-        $table->decimal('harga', 15, 2)->default(0);
-        $table->unsignedInteger('stok')->default(0);
-        $table->string('satuan', 30)->default('kg');
-        $table->string('gambar')->nullable();
-        $table->enum('status', ['aktif', 'nonaktif'])->default('aktif');
-        $table->boolean('is_populer')->default(false);
-        $table->timestamps();
-        $table->softDeletes();
-    });
-
+    Artisan::call('migrate', ['--path' => 'database/migrations/2026_01_11_000001_create_products_table.php']);
     Artisan::call('migrate', ['--path' => 'database/migrations/2026_01_11_000008_create_carts_table.php']);
     Artisan::call('migrate', ['--path' => 'database/migrations/2026_03_01_000000_create_articles_table.php']);
     Artisan::call('migrate', ['--path' => 'database/migrations/2026_03_01_000001_create_stores_table.php']);

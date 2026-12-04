@@ -1,1 +1,1 @@
-<p class="cs-login-intro">Panel administrasi ChemSale — kelola katalog, transaksi, dan laporan.</p>
+<p class="mc-login-intro">Panel administrasi {{ \App\Support\Brand::NAME }} — {{ \App\Support\Brand::TAGLINE }}</p>

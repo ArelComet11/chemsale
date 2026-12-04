@@ -5,12 +5,12 @@
 
     <div class="container-page relative grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12">
         <div class="lg:col-span-4">
-            <a href="{{ route('home') }}" aria-label="ChemSale — Beranda">
-                <x-brand.logo :on-dark="true" height="h-10" />
+            <a href="{{ route('home') }}" aria-label="{{ \App\Support\Brand::NAME }} — Beranda">
+                <x-brand.logo :on-dark="true" height="h-10" :tagline="true" />
             </a>
             <p class="mt-4 max-w-sm text-sm leading-relaxed text-white/65">
-                Distributor bahan kimia dan perlengkapan laboratorium. Pesan produk secara online,
-                bayar dengan aman, dan pantau status pengiriman dari satu tempat.
+                Platform e-commerce dan distribusi bahan kimia serta perlengkapan laboratorium.
+                Pesan produk secara online, bayar dengan aman, dan pantau status pengiriman dari satu tempat.
             </p>
         </div>
 
@@ -72,7 +72,7 @@
 
     <div class="relative border-t border-white/10">
         <div class="container-page flex flex-col gap-2 py-5 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
-            <p>&copy; {{ date('Y') }} ChemSale. Hak cipta dilindungi.</p>
+            <p>&copy; {{ date('Y') }} {{ \App\Support\Brand::NAME }} — {{ \App\Support\Brand::TAGLINE }}. Hak cipta dilindungi.</p>
             <p>Pembayaran diproses dengan aman melalui Midtrans.</p>
         </div>
     </div>

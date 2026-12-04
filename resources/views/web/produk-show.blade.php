@@ -1,6 +1,6 @@
 @extends('layouts.web')
 @section('title', $product->nama_produk)
-@section('meta_description', \Illuminate\Support\Str::limit(strip_tags((string) $product->deskripsi), 155) ?: $product->nama_produk.' — ChemSale')
+@section('meta_description', \Illuminate\Support\Str::limit(strip_tags((string) $product->deskripsi), 155) ?: $product->nama_produk.' — '.\App\Support\Brand::NAME)
 
 @section('content')
 <div class="border-b border-line bg-surface">
@@ -22,7 +22,7 @@
 <div class="container-page py-8 sm:py-12">
     <div class="grid gap-8 lg:grid-cols-2 lg:gap-12">
         {{-- ============ GALERI ============ --}}
-        <div x-data="{ zoom: false, x: 50, y: 50, lightbox: false }" class="lg:sticky lg:top-[calc(var(--cs-nav-h)+1.5rem)] lg:self-start">
+        <div x-data="{ zoom: false, x: 50, y: 50, lightbox: false }" class="lg:sticky lg:top-[calc(var(--mc-nav-h)+1.5rem)] lg:self-start">
             <button type="button"
                     class="group relative block aspect-square w-full cursor-zoom-in overflow-hidden rounded-3xl border border-line bg-surface shadow-card"
                     @mousemove="const r = $el.getBoundingClientRect(); x = (($event.clientX - r.left) / r.width) * 100; y = (($event.clientY - r.top) / r.height) * 100"

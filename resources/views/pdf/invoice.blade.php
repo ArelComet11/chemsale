@@ -12,8 +12,7 @@
     </style>
 </head>
 <body>
-    <h2>INVOICE</h2>
-    <p>ChemSale — Distributor Bahan Kimia</p>
+    @include('pdf.partials.brand-header', ['docTitle' => 'INVOICE', 'docSubtitle' => $order->invoice])
 
     <table style="border:none;">
         <tr style="border:none;">
@@ -53,6 +52,6 @@
     <p style="margin-top:15px;"><strong>Metode Pembayaran:</strong> {{ $order->latestPayment->payment_type ?? '-' }} ({{ ucfirst($order->latestPayment->status) }})</p>
     @endif
 
-    <p style="margin-top:40px;">Terima kasih telah berbelanja di ChemSale.</p>
+    <p style="margin-top:40px;">Terima kasih telah berbelanja di {{ \App\Support\Brand::NAME }}.</p>
 </body>
 </html>

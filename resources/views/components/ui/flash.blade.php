@@ -10,7 +10,7 @@
 
 <div x-data
      x-init="@js($initial).forEach(t => $store.toast.push(t.message, t.type))"
-     class="pointer-events-none fixed inset-x-0 top-[calc(var(--cs-nav-h)+.75rem)] z-[60] flex flex-col items-center gap-2 px-4 sm:inset-x-auto sm:right-6 sm:items-end"
+     class="pointer-events-none fixed inset-x-0 top-[calc(var(--mc-nav-h)+.75rem)] z-[60] flex flex-col items-center gap-2 px-4 sm:inset-x-auto sm:right-6 sm:items-end"
      aria-live="polite" role="status">
     <template x-for="t in $store.toast.items" :key="t.id">
         <div x-transition:enter="transition ease-out duration-300"
