@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
+use Illuminate\View\View;
 
 class RegisteredUserController extends Controller
 {
@@ -20,7 +21,7 @@ class RegisteredUserController extends Controller
      * Bedanya dari bawaan Breeze: user baru otomatis di-assign role 'customer'
      * (Spatie Permission) DAN dibuatkan data Customer, supaya langsung bisa checkout.
      */
-    public function create(): \Illuminate\View\View
+    public function create(): View
     {
         return view('auth.register');
     }

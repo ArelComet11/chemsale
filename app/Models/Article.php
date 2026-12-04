@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasPublicImage;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 class Article extends Model
 {
-    use HasFactory;
+    use HasFactory, HasPublicImage;
 
     protected $fillable = [
         'judul',
@@ -42,17 +43,13 @@ class Article extends Model
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    public function gambarUrl(): string
-    {
-        return $this->gambar
-            ? asset('storage/'.$this->gambar)
-            : asset('images/product-placeholder.png');
-    }
-
     public function scopeTerbit($query)
     {
         return $query->where('status', 'terbit')
-            ->where('tanggal_terbit', '<=', now());
+            ->where(function ($q) {
+                $q->whereNull('tanggal_terbit')
+                    ->orWhere('tanggal_terbit', '<=', now());
+            });
     }
 
     public function scopeSearch($query, ?string $term)

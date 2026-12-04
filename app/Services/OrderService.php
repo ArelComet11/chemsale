@@ -13,6 +13,19 @@ use Illuminate\Validation\ValidationException;
 class OrderService
 {
     /**
+     * Transisi status order yang sah dari panel admin/staff.
+     * Status 'paid' hanya boleh terjadi melalui verifikasi pembayaran Midtrans yang sah.
+     */
+    public const ALLOWED_ADMIN_TRANSITIONS = [
+        Order::STATUS_PENDING => [Order::STATUS_DIBATALKAN],
+        Order::STATUS_PAID => [Order::STATUS_PACKING, Order::STATUS_DIKIRIM, Order::STATUS_DIBATALKAN],
+        Order::STATUS_PACKING => [Order::STATUS_DIKIRIM, Order::STATUS_DIBATALKAN],
+        Order::STATUS_DIKIRIM => [Order::STATUS_SELESAI],
+        Order::STATUS_SELESAI => [],
+        Order::STATUS_DIBATALKAN => [],
+    ];
+
+    /**
      * Ubah isi keranjang user menjadi Order + OrderItems + Shipping.
      * Stok produk dikurangi di sini (bukan saat 'paid') supaya stok langsung ter-reserve
      * begitu customer checkout, mencegah oversell saat menunggu pembayaran.
@@ -30,15 +43,23 @@ class OrderService
                 throw ValidationException::withMessages(['cart' => 'Keranjang belanja kosong.']);
             }
 
+            $lockedProducts = [];
             foreach ($items as $item) {
-                if ($item->product->stok < $item->qty) {
+                $product = Product::lockForUpdate()->find($item->product_id);
+                if (! $product || $product->status !== 'aktif') {
                     throw ValidationException::withMessages([
-                        'stok' => "Stok {$item->product->nama_produk} tidak mencukupi (tersisa {$item->product->stok}).",
+                        'cart' => 'Ada produk di keranjang yang sudah tidak tersedia. Hapus produk tersebut lalu coba lagi.',
                     ]);
                 }
+                if ($product->stok < $item->qty) {
+                    throw ValidationException::withMessages([
+                        'stok' => "Stok {$product->nama_produk} tidak mencukupi (tersisa {$product->stok}).",
+                    ]);
+                }
+                $lockedProducts[$item->product_id] = $product;
             }
 
-            $subtotal = $items->sum(fn (Cart $item) => $item->qty * $item->product->harga);
+            $subtotal = $items->sum(fn (Cart $item) => $item->qty * $lockedProducts[$item->product_id]->harga);
             $ongkir = $shippingData['ongkir'] ?? 0;
 
             $order = Order::create([
@@ -52,15 +73,16 @@ class OrderService
             ]);
 
             foreach ($items as $item) {
+                $product = $lockedProducts[$item->product_id];
+
                 $order->items()->create([
                     'product_id' => $item->product_id,
                     'qty' => $item->qty,
-                    'harga' => $item->product->harga,
-                    'subtotal' => $item->qty * $item->product->harga,
+                    'harga' => $product->harga,
+                    'subtotal' => $item->qty * $product->harga,
                 ]);
 
-                // Kurangi stok dengan lock untuk mencegah race condition.
-                Product::whereKey($item->product_id)->decrement('stok', $item->qty);
+                $product->decrement('stok', $item->qty);
             }
 
             Shipping::create([
@@ -72,10 +94,76 @@ class OrderService
                 'kurir' => $shippingData['kurir'] ?? null,
             ]);
 
-            // Kosongkan keranjang setelah order berhasil dibuat.
             Cart::where('user_id', $customer->user_id)->delete();
 
             return $order->load(['items.product', 'shipping']);
         });
+    }
+
+    /**
+     * Perbarui status order oleh Admin/Staff dengan validasi transisi,
+     * pengisian resi/pengiriman, dan pengembalian stok bila dibatalkan.
+     */
+    public function updateStatus(Order $order, string $newStatus, array $shippingData = []): Order
+    {
+        return DB::transaction(function () use ($order, $newStatus, $shippingData) {
+            $lockedOrder = Order::lockForUpdate()->with(['items', 'shipping'])->findOrFail($order->id);
+
+            if ($lockedOrder->status === $newStatus) {
+                return $lockedOrder;
+            }
+
+            $allowed = self::ALLOWED_ADMIN_TRANSITIONS[$lockedOrder->status] ?? [];
+            if (! in_array($newStatus, $allowed, true)) {
+                throw ValidationException::withMessages([
+                    'status' => "Transisi status pesanan dari '{$lockedOrder->status}' ke '{$newStatus}' tidak diizinkan.",
+                ]);
+            }
+
+            if ($newStatus === Order::STATUS_DIBATALKAN) {
+                $this->restoreStock($lockedOrder);
+            }
+
+            $lockedOrder->update(['status' => $newStatus]);
+
+            if ($lockedOrder->shipping) {
+                $shippingUpdate = [];
+                if (isset($shippingData['kurir'])) {
+                    $shippingUpdate['kurir'] = $shippingData['kurir'];
+                }
+                if (isset($shippingData['resi'])) {
+                    $shippingUpdate['resi'] = $shippingData['resi'];
+                }
+                if ($newStatus === Order::STATUS_DIKIRIM && ! $lockedOrder->shipping->dikirim_at) {
+                    $shippingUpdate['dikirim_at'] = now();
+                }
+                if ($newStatus === Order::STATUS_SELESAI && ! $lockedOrder->shipping->diterima_at) {
+                    $shippingUpdate['diterima_at'] = now();
+                }
+
+                if ($shippingUpdate !== []) {
+                    $lockedOrder->shipping->update($shippingUpdate);
+                }
+            }
+
+            return $lockedOrder->fresh(['items.product', 'customer', 'shipping', 'latestPayment']);
+        });
+    }
+
+    /**
+     * Kembalikan stok produk saat order dibatalkan (dari status non-dibatalkan).
+     * Wajib dipanggil di dalam database transaction bersama lockForUpdate() pada Order.
+     */
+    public function restoreStock(Order $order): void
+    {
+        $order->loadMissing('items');
+
+        foreach ($order->items as $item) {
+            // withTrashed: stok produk yang sudah diarsipkan (soft delete) tetap dikembalikan.
+            $product = Product::withTrashed()->lockForUpdate()->find($item->product_id);
+            if ($product) {
+                $product->increment('stok', $item->qty);
+            }
+        }
     }
 }

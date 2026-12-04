@@ -5,9 +5,21 @@ namespace App\Services;
 use App\Models\Product;
 use App\Models\PurchaseOrder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class PurchaseOrderService
 {
+    /**
+     * Aturan transisi status Purchase Order yang sah.
+     * PO yang sudah 'diterima' atau 'dibatalkan' bersifat final untuk mencegah duplikasi stok.
+     */
+    public const ALLOWED_TRANSITIONS = [
+        'draft' => ['dipesan', 'diterima', 'dibatalkan'],
+        'dipesan' => ['diterima', 'dibatalkan'],
+        'diterima' => [],
+        'dibatalkan' => [],
+    ];
+
     public function create(array $data): PurchaseOrder
     {
         return DB::transaction(function () use ($data) {
@@ -29,17 +41,25 @@ class PurchaseOrderService
     public function update(PurchaseOrder $po, array $data): PurchaseOrder
     {
         return DB::transaction(function () use ($po, $data) {
-            $po->update([
+            $lockedPo = PurchaseOrder::lockForUpdate()->findOrFail($po->id);
+
+            if (in_array($lockedPo->status, ['diterima', 'dibatalkan'], true)) {
+                throw ValidationException::withMessages([
+                    'status' => "PO berstatus '{$lockedPo->status}' tidak dapat diubah lagi.",
+                ]);
+            }
+
+            $lockedPo->update([
                 'supplier_id' => $data['supplier_id'],
                 'tanggal' => $data['tanggal'],
                 'catatan' => $data['catatan'] ?? null,
             ]);
 
-            $po->items()->delete();
-            $this->syncItems($po, $data['items']);
-            $po->recalculateTotal();
+            $lockedPo->items()->delete();
+            $this->syncItems($lockedPo, $data['items']);
+            $lockedPo->recalculateTotal();
 
-            return $po->load('items.product', 'supplier');
+            return $lockedPo->load('items.product', 'supplier');
         });
     }
 
@@ -56,21 +76,41 @@ class PurchaseOrderService
     }
 
     /**
-     * Ubah status PO. Jika berubah menjadi 'diterima', stok produk otomatis ditambah
-     * sesuai qty tiap item (barang benar-benar masuk gudang).
+     * Ubah status PO secara transaksional dengan row locking.
+     * Jika berubah menjadi 'diterima' untuk pertama kalinya, stok produk otomatis ditambah.
      */
     public function updateStatus(PurchaseOrder $po, string $status): PurchaseOrder
     {
         return DB::transaction(function () use ($po, $status) {
-            if ($status === 'diterima' && $po->status !== 'diterima') {
-                foreach ($po->items as $item) {
-                    Product::whereKey($item->product_id)->increment('stok', $item->qty);
+            $lockedPo = PurchaseOrder::lockForUpdate()->with('items')->findOrFail($po->id);
+
+            if ($lockedPo->status === $status) {
+                return $lockedPo;
+            }
+
+            $allowed = self::ALLOWED_TRANSITIONS[$lockedPo->status] ?? [];
+            if (! in_array($status, $allowed, true)) {
+                throw ValidationException::withMessages([
+                    'status' => "Transisi status PO dari '{$lockedPo->status}' ke '{$status}' tidak diizinkan.",
+                ]);
+            }
+
+            if ($status === 'diterima') {
+                if ($lockedPo->items->isEmpty()) {
+                    throw ValidationException::withMessages([
+                        'items' => 'PO tidak dapat diterima karena belum memiliki item produk.',
+                    ]);
+                }
+
+                foreach ($lockedPo->items as $item) {
+                    $product = Product::lockForUpdate()->findOrFail($item->product_id);
+                    $product->increment('stok', $item->qty);
                 }
             }
 
-            $po->update(['status' => $status]);
+            $lockedPo->update(['status' => $status]);
 
-            return $po;
+            return $lockedPo->fresh(['items.product', 'supplier']);
         });
     }
 }

@@ -1,27 +1,16 @@
-<x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
+@extends('layouts.guest')
+@section('title', 'Konfirmasi Password')
+
+@section('content')
+@include('auth.partials.heading', ['title' => 'Konfirmasi password', 'subtitle' => 'Ini adalah area aman. Masukkan password Anda untuk melanjutkan.', 'icon' => 'heroicon-o-shield-check'])
+
+<form method="POST" action="{{ route('password.confirm') }}" class="space-y-5" data-loading-on-submit>
+    @csrf
+    <div>
+        <label for="password" class="label">Password</label>
+        <input id="password" type="password" name="password" required autocomplete="current-password" class="input @error('password') input-error @enderror">
+        <x-ui.field-error name="password" />
     </div>
-
-    <form method="POST" action="{{ route('password.confirm') }}">
-        @csrf
-
-        <!-- Password -->
-        <div>
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <div class="flex justify-end mt-4">
-            <x-primary-button>
-                {{ __('Confirm') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+    <button type="submit" class="btn btn-primary btn-lg w-full"><span class="btn-spinner"></span> Konfirmasi</button>
+</form>
+@endsection

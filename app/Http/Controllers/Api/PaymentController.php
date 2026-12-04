@@ -59,11 +59,11 @@ class PaymentController extends Controller
     /**
      * Webhook/callback resmi dari server Midtrans (bukan dari browser customer).
      * Endpoint publik, tidak pakai auth — diamankan dengan verifikasi
-     * signature_key di masa depan kalau sudah production dengan domain publik.
+     * signature_key Midtrans di MidtransService::handleNotification().
      */
     public function callback(Request $request)
     {
-        Log::info('[Payment/callback] Webhook diterima dari Midtrans', $request->all());
+        Log::info('[Payment/callback] Webhook diterima dari Midtrans', $request->except('signature_key'));
 
         $this->midtrans->handleNotification($request->all());
 

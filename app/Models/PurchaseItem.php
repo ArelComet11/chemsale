@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use Database\Factories\PurchaseItemFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class PurchaseItem extends Model
 {
-    /** @use HasFactory<\Database\Factories\PurchaseItemFactory> */
+    /** @use HasFactory<PurchaseItemFactory> */
     use HasFactory;
 
     protected $fillable = [

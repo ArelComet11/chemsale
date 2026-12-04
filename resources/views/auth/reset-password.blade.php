@@ -1,26 +1,27 @@
 @extends('layouts.guest')
-@section('title', 'Reset Password')
+@section('title', 'Atur Ulang Password')
 
 @section('content')
-<h5 class="text-center mb-4">Reset Password</h5>
+@include('auth.partials.heading', ['title' => 'Atur ulang password', 'subtitle' => 'Buat password baru untuk akun Anda.', 'icon' => 'heroicon-o-key'])
 
-<form method="POST" action="{{ route('password.store') }}">
+<form method="POST" action="{{ route('password.store') }}" class="space-y-5" data-loading-on-submit>
     @csrf
     <input type="hidden" name="token" value="{{ $request->route('token') }}">
-    <div class="mb-3">
-        <label class="form-label">Email</label>
-        <input type="email" name="email" value="{{ old('email', $request->email) }}" class="form-control @error('email') is-invalid @enderror" required autofocus>
-        @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
+    <div>
+        <label for="email" class="label">Email</label>
+        <input id="email" type="email" name="email" value="{{ old('email', $request->email) }}" required autofocus autocomplete="username" class="input @error('email') input-error @enderror">
+        <x-ui.field-error name="email" />
     </div>
-    <div class="mb-3">
-        <label class="form-label">Password Baru</label>
-        <input type="password" name="password" class="form-control @error('password') is-invalid @enderror" required>
-        @error('password') <div class="invalid-feedback">{{ $message }}</div> @enderror
+    <div>
+        <label for="password" class="label">Password baru</label>
+        <input id="password" type="password" name="password" required autocomplete="new-password" class="input @error('password') input-error @enderror">
+        <x-ui.field-error name="password" />
     </div>
-    <div class="mb-3">
-        <label class="form-label">Konfirmasi Password Baru</label>
-        <input type="password" name="password_confirmation" class="form-control" required>
+    <div>
+        <label for="password_confirmation" class="label">Konfirmasi password baru</label>
+        <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password" class="input">
+        <x-ui.field-error name="password_confirmation" />
     </div>
-    <button class="btn btn-primary w-100">Reset Password</button>
+    <button type="submit" class="btn btn-primary btn-lg w-full"><span class="btn-spinner"></span> Simpan password baru</button>
 </form>
 @endsection

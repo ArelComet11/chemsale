@@ -2,21 +2,23 @@
 @section('title', 'Lupa Password')
 
 @section('content')
-<h5 class="text-center mb-3">Lupa Password</h5>
-<p class="text-muted small text-center mb-4">Masukkan email Anda, kami akan kirimkan link untuk reset password.</p>
+@include('auth.partials.heading', ['title' => 'Lupa password?', 'subtitle' => 'Masukkan email akun Anda. Kami akan mengirimkan tautan untuk mengatur ulang password.', 'icon' => 'heroicon-o-key'])
 
-@if(session('status'))
-<div class="alert alert-success small">{{ session('status') }}</div>
+@if (session('status'))
+    <div class="alert alert-success mb-5"><x-heroicon-o-check-circle class="text-success-ink" /> {{ session('status') }}</div>
 @endif
 
-<form method="POST" action="{{ route('password.email') }}">
+<form method="POST" action="{{ route('password.email') }}" class="space-y-5" data-loading-on-submit>
     @csrf
-    <div class="mb-3">
-        <label class="form-label">Email</label>
-        <input type="email" name="email" value="{{ old('email') }}" class="form-control @error('email') is-invalid @enderror" required autofocus>
-        @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
+    <div>
+        <label for="email" class="label">Email</label>
+        <div class="input-group">
+            <x-heroicon-o-envelope />
+            <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus class="input @error('email') input-error @enderror">
+        </div>
+        <x-ui.field-error name="email" />
     </div>
-    <button class="btn btn-primary w-100">Kirim Link Reset Password</button>
-    <div class="text-center mt-3 small"><a href="{{ route('login') }}">Kembali ke Login</a></div>
+    <button type="submit" class="btn btn-primary btn-lg w-full"><span class="btn-spinner"></span> Kirim tautan reset</button>
+    <p class="text-center text-sm"><a href="{{ route('login') }}" class="font-semibold text-brand-blue hover:underline dark:text-accent">Kembali ke halaman masuk</a></p>
 </form>
 @endsection

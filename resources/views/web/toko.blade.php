@@ -1,36 +1,38 @@
 @extends('layouts.web')
-@section('title', 'Toko Kami')
+@section('title', 'Kontak & Lokasi Toko')
 
 @section('content')
-<div class="section-head">
-    <h2>Toko Kami</h2>
-    <div class="rule"></div>
-    <span class="tag">{{ $stores->count() }} LOKASI</span>
-</div>
+<x-ui.page-header title="Kontak & Lokasi Toko" :subtitle="$stores->count().' lokasi toko ChemSale siap melayani Anda.'" :crumbs="['Kontak' => null]" />
 
-@forelse($stores as $store)
-<div class="card p-0 mb-4 overflow-hidden">
-    <div class="row g-0">
-        <div class="col-md-5">
-            <iframe width="100%" height="280" style="border:0; display:block;"
-                src="{{ $store->mapsEmbedUrl() }}" loading="lazy"></iframe>
+<div id="kontak" class="container-page space-y-6 py-10">
+    @forelse ($stores as $store)
+        <div class="card grid overflow-hidden lg:grid-cols-5" data-reveal>
+            <div class="h-64 bg-surface-2 lg:col-span-3 lg:h-auto lg:min-h-[18rem]">
+                <iframe title="Peta {{ $store->nama_toko }}" class="h-full w-full border-0" src="{{ $store->mapsEmbedUrl() }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="flex flex-col justify-center p-6 sm:p-8 lg:col-span-2">
+                <h2 class="text-xl">{{ $store->nama_toko }}</h2>
+                <ul class="mt-4 space-y-3 text-sm text-ink">
+                    <li class="flex gap-3"><x-heroicon-o-map-pin class="h-5 w-5 shrink-0 text-brand-blue dark:text-accent" /> <span>{{ $store->alamat }}, {{ $store->kota }}{{ $store->provinsi ? ', '.$store->provinsi : '' }}</span></li>
+                    @if ($store->telepon)
+                        <li class="flex gap-3"><x-heroicon-o-phone class="h-5 w-5 shrink-0 text-brand-blue dark:text-accent" /> <a href="tel:{{ preg_replace('/[^0-9+]/', '', $store->telepon) }}" class="hover:text-brand-blue dark:hover:text-accent">{{ $store->telepon }}</a></li>
+                    @endif
+                    @if ($store->jam_operasional)
+                        <li class="flex gap-3"><x-heroicon-o-clock class="h-5 w-5 shrink-0 text-brand-blue dark:text-accent" /> <span>{{ $store->jam_operasional }}</span></li>
+                    @endif
+                </ul>
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <a href="{{ $store->mapsDirectionUrl() }}" target="_blank" rel="noopener" class="btn btn-primary"><x-heroicon-o-map /> Petunjuk arah</a>
+                    @if ($store->telepon)
+                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $store->telepon) }}" class="btn btn-secondary"><x-heroicon-o-phone /> Telepon</a>
+                    @endif
+                </div>
+            </div>
         </div>
-        <div class="col-md-7 p-4">
-            <h5 class="font-display fw-bold mb-2">{{ $store->nama_toko }}</h5>
-            <p class="mb-2"><i class="bi bi-geo-alt me-2"></i>{{ $store->alamat }}, {{ $store->kota }}, {{ $store->provinsi }}</p>
-            @if($store->telepon)
-            <p class="mb-2"><i class="bi bi-telephone me-2"></i>{{ $store->telepon }}</p>
-            @endif
-            @if($store->jam_operasional)
-            <p class="mb-3"><i class="bi bi-clock me-2"></i>{{ $store->jam_operasional }}</p>
-            @endif
-            <a href="{{ $store->mapsDirectionUrl() }}" target="_blank" class="btn-stamp-fill text-decoration-none d-inline-block">
-                <i class="bi bi-signpost-2 me-1"></i> Petunjuk Arah
-            </a>
-        </div>
-    </div>
+    @empty
+        <x-ui.empty-state title="Informasi lokasi belum tersedia" icon="heroicon-o-building-storefront">
+            Data toko akan tampil setelah ditambahkan melalui panel admin.
+        </x-ui.empty-state>
+    @endforelse
 </div>
-@empty
-<p class="text-muted">Informasi lokasi toko belum tersedia saat ini.</p>
-@endforelse
 @endsection

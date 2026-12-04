@@ -15,7 +15,7 @@ class ProductController extends Controller
             ->aktif()
             ->kategori($request->integer('category_id') ?: null)
             ->latest()
-            ->paginate($request->integer('per_page', 15));
+            ->paginate(min(max($request->integer('per_page', 15), 1), 100));
 
         return ProductResource::collection($products);
     }
@@ -34,7 +34,7 @@ class ProductController extends Controller
         $products = Product::with('category')
             ->aktif()
             ->search($request->string('q'))
-            ->paginate($request->integer('per_page', 15));
+            ->paginate(min(max($request->integer('per_page', 15), 1), 100));
 
         return ProductResource::collection($products);
     }
@@ -44,7 +44,7 @@ class ProductController extends Controller
         $products = Product::with('category')
             ->aktif()
             ->where('category_id', $id)
-            ->paginate($request->integer('per_page', 15));
+            ->paginate(min(max($request->integer('per_page', 15), 1), 100));
 
         return ProductResource::collection($products);
     }

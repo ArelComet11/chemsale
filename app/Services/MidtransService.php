@@ -4,14 +4,17 @@ namespace App\Services;
 
 use App\Models\Order;
 use App\Models\Payment;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use Midtrans\Config;
 use Midtrans\Snap;
 use Midtrans\Transaction;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class MidtransService
 {
-    public function __construct()
+    public function __construct(protected OrderService $orderService)
     {
         Config::$serverKey = config('services.midtrans.server_key');
         Config::$isProduction = config('services.midtrans.is_production');
@@ -43,7 +46,7 @@ class MidtransService
                 'id' => (string) $item->product_id,
                 'price' => (int) round($item->harga),
                 'quantity' => $item->qty,
-                'name' => \Illuminate\Support\Str::limit($item->product->nama_produk, 50, ''),
+                'name' => Str::limit($item->product->nama_produk, 50, ''),
             ])->push([
                 'id' => 'ONGKIR',
                 'price' => (int) round($order->ongkir),
@@ -96,106 +99,140 @@ class MidtransService
             return $order;
         }
 
-        // Objek stdClass hasil Transaction::status() diubah jadi array asosiatif
-        // biasa, supaya handleNotification() bisa membaca field-nya secara
-        // seragam baik dari sini maupun dari webhook (yang juga berupa array).
         $payload = json_decode(json_encode($status), true);
 
         Log::info('[Midtrans] syncStatus: respons dari Midtrans', ['order_id' => $order->id, 'response' => $payload]);
 
-        $this->handleNotification($payload);
+        // Hasil direct server-to-server Transaction::status() dapat diproses tanpa memverifikasi signature webhook.
+        $this->handleNotification($payload, verifySignature: false);
 
         return $order->fresh(['payments', 'latestPayment']);
     }
 
     /**
-     * Webhook/callback resmi dari server Midtrans, ATAU dipanggil manual dari
-     * syncStatus() di atas. $payload adalah array asosiatif biasa.
-     *
-     * CATATAN PENTING: sengaja TIDAK memakai kelas Midtrans\Notification di
-     * sini. Kelas itu ternyata memanggil file_get_contents() terhadap
-     * argumennya sendiri kalau argumennya bukan null, dan akan ERROR kalau
-     * diberi array PHP ("file_get_contents(): Argument #1 ($filename) must
-     * be of type string, array given") — jadi field-nya kita baca langsung
-     * dari array, lebih aman dan lebih mudah dilacak kalau ada masalah.
+     * Webhook/callback resmi dari server Midtrans atau hasil syncStatus().
+     * Memverifikasi signature_key, nominal gross_amount, mencegah duplikasi & regresi status,
+     * serta mengembalikan stok bila transaksi gagal/kadaluarsa.
      */
-    public function handleNotification(array $payload): void
+    public function handleNotification(array $payload, bool $verifySignature = true): void
     {
         $orderIdRaw = $payload['order_id'] ?? null;
         $status = $payload['transaction_status'] ?? null;
         $fraud = $payload['fraud_status'] ?? null;
         $transactionId = $payload['transaction_id'] ?? null;
         $paymentType = $payload['payment_type'] ?? null;
+        $statusCode = $payload['status_code'] ?? null;
+        $grossAmount = $payload['gross_amount'] ?? null;
 
         if (! $orderIdRaw || ! $status) {
-            Log::error('[Midtrans] handleNotification: payload tidak lengkap (order_id/transaction_status kosong).', ['payload' => $payload]);
+            Log::error('[Midtrans] handleNotification: payload tidak lengkap.', ['payload' => $payload]);
 
             return;
+        }
+
+        if ($verifySignature) {
+            $serverKey = (string) config('services.midtrans.server_key');
+            $signatureKey = (string) ($payload['signature_key'] ?? '');
+            $expectedSignature = hash('sha512', $orderIdRaw.(string) $statusCode.(string) $grossAmount.$serverKey);
+
+            if ($serverKey === '' || $signatureKey === '' || ! hash_equals($expectedSignature, $signatureKey)) {
+                Log::warning('[Midtrans] Signature webhook tidak valid.', ['order_id_raw' => $orderIdRaw]);
+                throw new HttpException(403, 'Invalid Midtrans signature.');
+            }
         }
 
         $invoice = preg_replace('/-\d+$/', '', $orderIdRaw);
 
-        Log::info('[Midtrans] handleNotification', [
-            'order_id_raw' => $orderIdRaw,
-            'invoice_hasil_parse' => $invoice,
-            'transaction_status' => $status,
-            'fraud_status' => $fraud,
-        ]);
+        DB::transaction(function () use ($orderIdRaw, $invoice, $status, $fraud, $transactionId, $paymentType, $grossAmount, $payload) {
+            $order = Order::where('invoice', $invoice)->lockForUpdate()->first();
 
-        $order = Order::where('invoice', $invoice)->first();
+            if (! $order) {
+                Log::error('[Midtrans] Order tidak ditemukan untuk invoice.', [
+                    'order_id_raw' => $orderIdRaw,
+                    'invoice' => $invoice,
+                ]);
 
-        if (! $order) {
-            Log::error('[Midtrans] handleNotification: ORDER TIDAK DITEMUKAN untuk invoice hasil parse ini.', [
-                'order_id_raw' => $orderIdRaw,
-                'invoice_hasil_parse' => $invoice,
+                return;
+            }
+
+            if ($grossAmount !== null && (int) round((float) $grossAmount) !== (int) round((float) $order->total)) {
+                Log::error('[Midtrans] Nominal pembayaran tidak sesuai dengan total order.', [
+                    'order_id' => $order->id,
+                    'expected_total' => $order->total,
+                    'gross_amount' => $grossAmount,
+                ]);
+
+                return;
+            }
+
+            $payment = $order->payments()
+                ->where('midtrans_order_id', $orderIdRaw)
+                ->lockForUpdate()
+                ->first()
+                ?? $order->payments()->lockForUpdate()->latest()->first();
+
+            if (! $payment) {
+                Log::error('[Midtrans] Record payment tidak ditemukan.', ['order_id' => $order->id]);
+
+                return;
+            }
+
+            $paymentStatus = match (true) {
+                $status === 'capture' && $fraud === 'accept' => Payment::STATUS_CAPTURE,
+                $status === 'settlement' => Payment::STATUS_SETTLEMENT,
+                $status === 'pending' => Payment::STATUS_PENDING,
+                $status === 'deny' => Payment::STATUS_DENY,
+                $status === 'cancel' => Payment::STATUS_CANCEL,
+                $status === 'expire' => Payment::STATUS_EXPIRE,
+                $status === 'refund' => Payment::STATUS_REFUND,
+                default => Payment::STATUS_FAILURE,
+            };
+
+            // Pencegahan duplicate webhook identik & regresi status dari pembayaran yang sudah sukses.
+            if ($payment->status === $paymentStatus && $transactionId && $payment->transaction_id === $transactionId) {
+                Log::info('[Midtrans] Duplicate webhook diabaikan (idempotent).', [
+                    'order_id' => $order->id,
+                    'transaction_id' => $transactionId,
+                    'status' => $paymentStatus,
+                ]);
+
+                return;
+            }
+
+            if ($payment->isSuccessful() && $paymentStatus !== Payment::STATUS_REFUND) {
+                Log::warning('[Midtrans] Mencegah regresi status pembayaran yang sudah sukses.', [
+                    'order_id' => $order->id,
+                    'current_status' => $payment->status,
+                    'incoming_status' => $paymentStatus,
+                ]);
+
+                return;
+            }
+
+            if ($order->status === Order::STATUS_DIBATALKAN && $paymentStatus === Payment::STATUS_PENDING) {
+                return;
+            }
+
+            $payment->update([
+                'transaction_id' => $transactionId ?? $payment->transaction_id,
+                'payment_type' => $paymentType ?? $payment->payment_type,
+                'status' => $paymentStatus,
+                'raw_response' => $payload,
+                'paid_at' => in_array($paymentStatus, [Payment::STATUS_SETTLEMENT, Payment::STATUS_CAPTURE], true)
+                    ? ($payment->paid_at ?? now())
+                    : $payment->paid_at,
             ]);
 
-            return;
-        }
-
-        $paymentStatus = match (true) {
-            $status === 'capture' && $fraud === 'accept' => Payment::STATUS_CAPTURE,
-            $status === 'settlement' => Payment::STATUS_SETTLEMENT,
-            $status === 'pending' => Payment::STATUS_PENDING,
-            $status === 'deny' => Payment::STATUS_DENY,
-            $status === 'cancel' => Payment::STATUS_CANCEL,
-            $status === 'expire' => Payment::STATUS_EXPIRE,
-            $status === 'refund' => Payment::STATUS_REFUND,
-            default => Payment::STATUS_FAILURE,
-        };
-
-        $payment = $order->payments()->latest()->first();
-
-        if (! $payment) {
-            Log::error('[Midtrans] handleNotification: order ditemukan tapi TIDAK ADA record payment sama sekali.', ['order_id' => $order->id]);
-
-            return;
-        }
-
-        $payment->update([
-            'transaction_id' => $transactionId,
-            'payment_type' => $paymentType,
-            'status' => $paymentStatus,
-            'raw_response' => $payload,
-            'paid_at' => in_array($paymentStatus, [Payment::STATUS_SETTLEMENT, Payment::STATUS_CAPTURE])
-                ? now()
-                : null,
-        ]);
-
-        $orderStatusSebelum = $order->status;
-
-        if (in_array($paymentStatus, [Payment::STATUS_SETTLEMENT, Payment::STATUS_CAPTURE])) {
-            $order->update(['status' => Order::STATUS_PAID]);
-        } elseif (in_array($paymentStatus, [Payment::STATUS_CANCEL, Payment::STATUS_EXPIRE, Payment::STATUS_DENY])) {
-            $order->update(['status' => Order::STATUS_DIBATALKAN]);
-        }
-
-        Log::info('[Midtrans] handleNotification: SELESAI, status order di-update', [
-            'order_id' => $order->id,
-            'invoice' => $order->invoice,
-            'payment_status_baru' => $paymentStatus,
-            'order_status_sebelum' => $orderStatusSebelum,
-            'order_status_sesudah' => $order->fresh()->status,
-        ]);
+            if (in_array($paymentStatus, [Payment::STATUS_SETTLEMENT, Payment::STATUS_CAPTURE], true)) {
+                if ($order->status === Order::STATUS_PENDING) {
+                    $order->update(['status' => Order::STATUS_PAID]);
+                }
+            } elseif (in_array($paymentStatus, [Payment::STATUS_CANCEL, Payment::STATUS_EXPIRE, Payment::STATUS_DENY], true)) {
+                if ($order->status === Order::STATUS_PENDING) {
+                    $this->orderService->restoreStock($order);
+                    $order->update(['status' => Order::STATUS_DIBATALKAN]);
+                }
+            }
+        });
     }
 }

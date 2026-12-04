@@ -2,176 +2,252 @@
 @section('title', 'Beranda')
 
 @section('content')
-{{-- ===== HERO FOTO (gaya landing page) ===== --}}
-<div class="hero-photo">
-    <img src="https://picsum.photos/seed/chemsale-hero/1600/900" alt="ChemSale">
-    <div class="hero-photo-content">
-        <span class="hero-eyebrow-2">Distributor Bahan Kimia Terpercaya</span>
-        <h1>Solusi Bahan Kimia untuk Industri Anda</h1>
-        <p class="mt-2 mb-4">Stok lengkap, spesifikasi jelas, pengiriman aman — dari laboratorium riset hingga kebutuhan produksi skala industri.</p>
-        <a href="{{ route('produk.index') }}" class="btn-stamp-fill text-decoration-none d-inline-block">
-            <i class="bi bi-box-seam me-1"></i> Lihat Katalog Produk
-        </a>
-    </div>
-</div>
+{{-- ================= HERO ================= --}}
+<section class="relative overflow-hidden bg-brand-gradient text-white">
+    <div class="pointer-events-none absolute inset-0 bg-grid" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 bg-hex opacity-70" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -right-40 top-10 h-[28rem] w-[28rem] rounded-full bg-brand-cyan/25 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -left-20 bottom-0 h-72 w-72 rounded-full bg-brand-blue/30 blur-3xl" aria-hidden="true"></div>
 
-{{-- ===== Kartu fitur mengambang ===== --}}
-<div class="feature-strip mb-5">
-    <div class="row g-3">
-        <div class="col-6 col-md-3">
-            <div class="feature-card">
-                <div class="feature-icon"><i class="bi bi-patch-check"></i></div>
-                <h6>Kualitas Terjamin</h6>
-                <p>Bahan kimia bersertifikat dengan MSDS lengkap.</p>
-                <a href="{{ route('produk.index') }}" class="feature-link">Selengkapnya</a>
+    <div class="container-page relative grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-12 lg:py-24">
+        <div class="lg:col-span-6 xl:col-span-6">
+            <span class="inline-flex animate-fade-up items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-white/90 backdrop-blur">
+                <x-heroicon-m-beaker class="h-4 w-4 text-brand-cyan" /> Bahan Kimia &amp; Perlengkapan Laboratorium
+            </span>
+            <h1 class="mt-5 animate-fade-up font-display text-display-md text-white [animation-delay:80ms] sm:text-display-lg xl:text-display-xl">
+                Pasokan bahan kimia yang <span class="text-gradient">tepat, jelas, dan terpercaya</span>
+            </h1>
+            <p class="mt-5 max-w-xl animate-fade-up text-base text-white/75 [animation-delay:160ms] sm:text-lg">
+                ChemSale membantu laboratorium, industri, dan institusi menemukan produk kimia dengan informasi
+                spesifikasi yang terstruktur, harga transparan, dan proses pemesanan yang sederhana.
+            </p>
+            <div class="mt-8 flex animate-fade-up flex-wrap gap-3 [animation-delay:240ms]">
+                <a href="{{ route('produk.index') }}" class="btn btn-light btn-lg">
+                    <x-heroicon-o-squares-2x2 /> Jelajahi Produk
+                </a>
+                <a href="{{ route('toko.index') }}" class="btn btn-outline-light btn-lg">
+                    <x-heroicon-o-chat-bubble-left-right /> Hubungi Kami
+                </a>
+            </div>
+
+            <dl class="mt-10 grid max-w-lg animate-fade-up grid-cols-3 gap-4 border-t border-white/15 pt-6 [animation-delay:320ms]">
+                <div>
+                    <dt class="text-xs text-white/60">Produk aktif</dt>
+                    <dd class="mt-1 font-display text-2xl font-extrabold sm:text-3xl" data-count-to="{{ $stats['produk'] }}">{{ number_format($stats['produk'], 0, ',', '.') }}</dd>
+                </div>
+                <div>
+                    <dt class="text-xs text-white/60">Kategori</dt>
+                    <dd class="mt-1 font-display text-2xl font-extrabold sm:text-3xl" data-count-to="{{ $stats['kategori'] }}">{{ $stats['kategori'] }}</dd>
+                </div>
+                <div>
+                    <dt class="text-xs text-white/60">Lokasi toko</dt>
+                    <dd class="mt-1 font-display text-2xl font-extrabold sm:text-3xl" data-count-to="{{ $stats['toko'] }}">{{ $stats['toko'] }}</dd>
+                </div>
+            </dl>
+        </div>
+
+        <div class="relative hidden animate-fade-in [animation-delay:200ms] sm:block lg:col-span-6">
+            <div class="mx-auto max-w-lg lg:max-w-none">
+                @include('partials.hero-illustration')
             </div>
         </div>
-        <div class="col-6 col-md-3">
-            <div class="feature-card">
-                <div class="feature-icon"><i class="bi bi-tag"></i></div>
-                <h6>Harga Kompetitif</h6>
-                <p>Harga bersaing untuk pembelian eceran maupun grosir.</p>
-                <a href="{{ route('produk.index') }}" class="feature-link">Selengkapnya</a>
+    </div>
+
+    {{-- Lengkung bawah --}}
+    <svg class="relative -mb-px block h-10 w-full text-canvas sm:h-14" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor" d="M0 80h1440V18C1200 70 960 80 720 56 480 32 240 6 0 30z"/>
+    </svg>
+</section>
+
+{{-- ================= KEUNGGULAN ================= --}}
+<section class="container-page relative z-10 -mt-4">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-reveal-stagger="80">
+        @foreach ([
+            ['icon' => 'heroicon-o-document-text', 'title' => 'Informasi produk terstruktur', 'text' => 'Kode produk, satuan, deskripsi, dan spesifikasi tersaji rapi di setiap halaman produk.'],
+            ['icon' => 'heroicon-o-banknotes', 'title' => 'Harga transparan', 'text' => 'Harga per satuan tampil jelas sebelum Anda menambahkan produk ke keranjang.'],
+            ['icon' => 'heroicon-o-credit-card', 'title' => 'Pembayaran aman', 'text' => 'Transaksi diproses melalui gerbang pembayaran Midtrans dengan berbagai metode.'],
+            ['icon' => 'heroicon-o-truck', 'title' => 'Status pesanan real-time', 'text' => 'Pantau pesanan dari pembayaran, pengemasan, hingga pengiriman di dashboard Anda.'],
+        ] as $f)
+            <div class="card card-hover card-body">
+                <div class="stat-icon bg-brand-ice text-brand-blue dark:bg-accent-soft dark:text-accent">
+                    <x-dynamic-component :component="$f['icon']" />
+                </div>
+                <h2 class="mt-4 text-base">{{ $f['title'] }}</h2>
+                <p class="mt-1.5 text-sm text-ink-muted">{{ $f['text'] }}</p>
             </div>
+        @endforeach
+    </div>
+</section>
+
+{{-- ================= KATEGORI ================= --}}
+@if ($categories->isNotEmpty())
+<section class="section">
+    <div class="container-page">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+            <div>
+                <span class="eyebrow">Kategori</span>
+                <h2 class="section-title mt-3">Temukan produk sesuai kebutuhan</h2>
+                <p class="section-lead">Telusuri katalog berdasarkan kategori produk.</p>
+            </div>
+            <a href="{{ route('produk.index') }}" class="btn btn-secondary">Semua produk <x-heroicon-m-arrow-right /></a>
         </div>
-        <div class="col-6 col-md-3">
-            <div class="feature-card">
-                <div class="feature-icon"><i class="bi bi-truck"></i></div>
-                <h6>Pengiriman Aman</h6>
-                <p>Dikemas dan dikirim sesuai standar keselamatan bahan kimia.</p>
-                <a href="{{ route('toko.index') }}" class="feature-link">Selengkapnya</a>
-            </div>
-        </div>
-        <div class="col-6 col-md-3">
-            <div class="feature-card">
-                <div class="feature-icon"><i class="bi bi-headset"></i></div>
-                <h6>Respon Cepat</h6>
-                <p>Tim kami siap membantu kebutuhan teknis Anda.</p>
-                <a href="{{ route('toko.index') }}" class="feature-link">Selengkapnya</a>
-            </div>
+
+        <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6" data-reveal-stagger="50">
+            @foreach ($categories as $cat)
+                <a href="{{ route('produk.index', ['category_id' => $cat->id]) }}"
+                   class="card card-hover group flex flex-col items-start gap-3 p-4">
+                    <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-ice text-brand-blue transition duration-250 group-hover:bg-brand-gradient-soft group-hover:text-white dark:bg-accent-soft dark:text-accent">
+                        <x-heroicon-o-beaker class="h-6 w-6" />
+                    </span>
+                    <span class="font-display text-sm font-bold leading-snug text-heading">{{ $cat->nama_kategori }}</span>
+                    <span class="text-xs text-ink-muted">{{ $cat->products_count }} produk</span>
+                </a>
+            @endforeach
         </div>
     </div>
-</div>
-
-<div class="section-head">
-    <h2>Kategori</h2>
-    <div class="rule"></div>
-    <span class="tag">{{ $categories->count() }} KATEGORI</span>
-</div>
-<div class="row g-3 mb-5">
-    @foreach($categories as $cat)
-    <div class="col-6 col-md-3">
-        <a href="{{ route('produk.index', ['category_id' => $cat->id]) }}" class="cat-chip">
-            <i class="bi bi-droplet-half d-block mb-2"></i>
-            <div class="fw-semibold small">{{ $cat->nama_kategori }}</div>
-            <div class="font-mono text-muted" style="font-size:.7rem;">{{ $cat->products_count }} PRODUK</div>
-        </a>
-    </div>
-    @endforeach
-</div>
-
-<div class="section-head">
-    <h2>Produk Terbaru</h2>
-    <div class="rule"></div>
-    <span class="tag">NEW ARRIVALS</span>
-</div>
-<div class="row g-3 mb-5">
-    @foreach($produkTerbaru as $p)
-    <div class="col-6 col-md-3">
-        <a href="{{ route('produk.show', $p->slug) }}" class="text-decoration-none">
-            <div class="specimen-card">
-                <div class="specimen-media">
-                    <img src="{{ $p->gambarUrl() }}" alt="{{ $p->nama_produk }}" loading="lazy">
-                    <span class="specimen-code">{{ $p->kode_produk }}</span>
-                    <span class="specimen-cat">{{ $p->category?->nama_kategori }}</span>
-                </div>
-                <div class="specimen-body">
-                    <div class="name">{{ $p->nama_produk }}</div>
-                    <div class="stock mb-1">STOK: {{ $p->stok }} {{ $p->satuan }}</div>
-                    <div class="price">Rp {{ number_format($p->harga,0,',','.') }}</div>
-                </div>
-            </div>
-        </a>
-    </div>
-    @endforeach
-</div>
-
-<div class="section-head">
-    <h2>Produk Populer</h2>
-    <div class="rule"></div>
-    <span class="tag">BEST SELLER</span>
-</div>
-<div class="row g-3 mb-5">
-    @forelse($produkPopuler as $p)
-    <div class="col-6 col-md-3">
-        <a href="{{ route('produk.show', $p->slug) }}" class="text-decoration-none">
-            <div class="specimen-card">
-                <div class="specimen-media">
-                    <img src="{{ $p->gambarUrl() }}" alt="{{ $p->nama_produk }}" loading="lazy">
-                    <span class="specimen-code">{{ $p->kode_produk }}</span>
-                    <span class="specimen-cat">{{ $p->category?->nama_kategori }}</span>
-                </div>
-                <div class="specimen-body">
-                    <div class="name">{{ $p->nama_produk }}</div>
-                    <div class="stock mb-1">STOK: {{ $p->stok }} {{ $p->satuan }}</div>
-                    <div class="price">Rp {{ number_format($p->harga,0,',','.') }}</div>
-                </div>
-            </div>
-        </a>
-    </div>
-    @empty
-    <p class="text-muted">Belum ada produk populer.</p>
-    @endforelse
-</div>
-
-@if($beritaTerbaru->isNotEmpty())
-<div class="section-head">
-    <h2>Berita &amp; Artikel</h2>
-    <div class="rule"></div>
-    <a href="{{ route('berita.index') }}" class="tag text-decoration-none">LIHAT SEMUA &rarr;</a>
-</div>
-<div class="row g-3 mb-5">
-    @foreach($beritaTerbaru as $b)
-    <div class="col-md-4">
-        <a href="{{ route('berita.show', $b->slug) }}" class="text-decoration-none">
-            <div class="specimen-card">
-                <div class="specimen-media">
-                    <img src="{{ $b->gambarUrl() }}" alt="{{ $b->judul }}" style="filter:none;" loading="lazy">
-                </div>
-                <div class="specimen-body">
-                    <div class="font-mono text-muted mb-1" style="font-size:.7rem;">{{ $b->tanggal_terbit?->translatedFormat('d F Y') }}</div>
-                    <div class="name" style="font-size:1rem;">{{ $b->judul }}</div>
-                    <p class="text-muted small mt-1 mb-0">{{ \Illuminate\Support\Str::limit($b->ringkasan, 80) }}</p>
-                </div>
-            </div>
-        </a>
-    </div>
-    @endforeach
-</div>
+</section>
 @endif
 
-@if($toko)
-<div class="section-head">
-    <h2>Kunjungi Toko Kami</h2>
-    <div class="rule"></div>
-    <span class="tag">OFFLINE STORE</span>
-</div>
-<div class="card p-0 mb-5 overflow-hidden">
-    <div class="row g-0">
-        <div class="col-md-5">
-            <iframe width="100%" height="260" style="border:0; display:block;" src="{{ $toko->mapsEmbedUrl() }}" loading="lazy"></iframe>
+{{-- ================= PRODUK TERBARU ================= --}}
+<section class="section {{ $categories->isNotEmpty() ? 'pt-0 sm:pt-0' : '' }}">
+    <div class="container-page">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+            <div>
+                <span class="eyebrow">Produk Terbaru</span>
+                <h2 class="section-title mt-3">Baru masuk katalog</h2>
+            </div>
+            <a href="{{ route('produk.index') }}" class="btn btn-secondary">Lihat katalog <x-heroicon-m-arrow-right /></a>
         </div>
-        <div class="col-md-7 p-4 d-flex flex-column justify-content-center">
-            <h5 class="font-display fw-bold mb-2">{{ $toko->nama_toko }}</h5>
-            <p class="mb-2"><i class="bi bi-geo-alt me-2"></i>{{ $toko->alamat }}, {{ $toko->kota }}</p>
-            @if($toko->jam_operasional)
-            <p class="mb-3"><i class="bi bi-clock me-2"></i>{{ $toko->jam_operasional }}</p>
-            @endif
-            <a href="{{ route('toko.index') }}" class="btn-stamp text-decoration-none d-inline-block" style="width:fit-content;">
-                Lihat Semua Lokasi <i class="bi bi-arrow-right ms-1"></i>
-            </a>
+
+        @if ($produkTerbaru->isNotEmpty())
+            <div class="mt-8 grid grid-cols-1 gap-4 xs:grid-cols-2 lg:grid-cols-4" data-reveal-stagger="70">
+                @foreach ($produkTerbaru as $p)
+                    <x-ui.product-card :product="$p" />
+                @endforeach
+            </div>
+        @else
+            <x-ui.empty-state class="mt-8" title="Belum ada produk" icon="heroicon-o-cube">
+                Produk akan tampil di sini setelah ditambahkan melalui panel admin.
+            </x-ui.empty-state>
+        @endif
+    </div>
+</section>
+
+{{-- ================= PRODUK POPULER ================= --}}
+@if ($produkPopuler->isNotEmpty())
+<section class="section bg-surface">
+    <div class="container-page">
+        <div data-reveal>
+            <span class="eyebrow"><x-heroicon-m-star class="h-3.5 w-3.5" /> Populer</span>
+            <h2 class="section-title mt-3">Produk pilihan pelanggan</h2>
+        </div>
+        <div class="mt-8 grid grid-cols-1 gap-4 xs:grid-cols-2 lg:grid-cols-4" data-reveal-stagger="70">
+            @foreach ($produkPopuler as $p)
+                <x-ui.product-card :product="$p" />
+            @endforeach
         </div>
     </div>
-</div>
+</section>
 @endif
+
+{{-- ================= TENTANG KAMI ================= --}}
+<section id="tentang" class="section">
+    <div class="container-page grid items-center gap-10 lg:grid-cols-2">
+        <div data-reveal>
+            <span class="eyebrow">Tentang ChemSale</span>
+            <h2 class="section-title mt-3">Mitra pengadaan bahan kimia yang modern</h2>
+            <p class="mt-4 text-ink-muted">
+                ChemSale adalah platform penjualan bahan kimia dan perlengkapan laboratorium. Kami menyatukan katalog
+                produk, pemesanan, pembayaran, dan pelacakan pesanan dalam satu tempat, sehingga proses pengadaan
+                menjadi lebih cepat dan mudah ditelusuri.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+                <a href="{{ route('produk.index') }}" class="btn btn-navy">Mulai belanja</a>
+                <a href="{{ route('toko.index') }}" class="btn btn-secondary">Kunjungi toko kami</a>
+            </div>
+        </div>
+
+        <ol class="relative grid gap-4 sm:grid-cols-2" data-reveal-stagger="90">
+            @foreach ([
+                ['n' => '01', 'title' => 'Pilih produk', 'text' => 'Cari dan bandingkan produk dari katalog berdasarkan kategori.'],
+                ['n' => '02', 'title' => 'Checkout', 'text' => 'Masukkan alamat pengiriman dan pilih kurir.'],
+                ['n' => '03', 'title' => 'Bayar', 'text' => 'Selesaikan pembayaran dengan aman melalui Midtrans.'],
+                ['n' => '04', 'title' => 'Pantau pesanan', 'text' => 'Lihat status pengemasan dan pengiriman di dashboard.'],
+            ] as $step)
+                <li class="card card-body">
+                    <span class="font-display text-sm font-extrabold text-brand-cyan">{{ $step['n'] }}</span>
+                    <h3 class="mt-2 text-base">{{ $step['title'] }}</h3>
+                    <p class="mt-1 text-sm text-ink-muted">{{ $step['text'] }}</p>
+                </li>
+            @endforeach
+        </ol>
+    </div>
+</section>
+
+{{-- ================= ARTIKEL ================= --}}
+@if ($beritaTerbaru->isNotEmpty())
+<section class="section bg-surface">
+    <div class="container-page">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+            <div>
+                <span class="eyebrow">Artikel</span>
+                <h2 class="section-title mt-3">Berita &amp; wawasan terbaru</h2>
+            </div>
+            <a href="{{ route('berita.index') }}" class="btn btn-secondary">Semua artikel <x-heroicon-m-arrow-right /></a>
+        </div>
+        <div class="mt-8 grid gap-5 md:grid-cols-3" data-reveal-stagger="80">
+            @foreach ($beritaTerbaru as $b)
+                @include('web.partials.article-card', ['article' => $b])
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
+{{-- ================= TOKO ================= --}}
+@if ($toko)
+<section class="section">
+    <div class="container-page">
+        <div class="card grid overflow-hidden lg:grid-cols-5" data-reveal>
+            <div class="h-64 bg-surface-2 lg:col-span-3 lg:h-auto lg:min-h-[20rem]">
+                <iframe title="Peta lokasi {{ $toko->nama_toko }}" class="h-full w-full border-0" src="{{ $toko->mapsEmbedUrl() }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="flex flex-col justify-center p-6 sm:p-8 lg:col-span-2">
+                <span class="eyebrow w-fit">Toko Offline</span>
+                <h2 class="mt-3 text-2xl">{{ $toko->nama_toko }}</h2>
+                <ul class="mt-4 space-y-3 text-sm text-ink">
+                    <li class="flex gap-3"><x-heroicon-o-map-pin class="h-5 w-5 shrink-0 text-brand-blue dark:text-accent" /> {{ $toko->alamat }}, {{ $toko->kota }}</li>
+                    @if ($toko->jam_operasional)
+                        <li class="flex gap-3"><x-heroicon-o-clock class="h-5 w-5 shrink-0 text-brand-blue dark:text-accent" /> {{ $toko->jam_operasional }}</li>
+                    @endif
+                    @if ($toko->telepon)
+                        <li class="flex gap-3"><x-heroicon-o-phone class="h-5 w-5 shrink-0 text-brand-blue dark:text-accent" /> {{ $toko->telepon }}</li>
+                    @endif
+                </ul>
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <a href="{{ $toko->mapsDirectionUrl() }}" target="_blank" rel="noopener" class="btn btn-primary"><x-heroicon-o-map /> Petunjuk arah</a>
+                    <a href="{{ route('toko.index') }}" class="btn btn-secondary">Semua lokasi</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@endif
+
+{{-- ================= CTA ================= --}}
+@guest
+<section class="container-page">
+    <div class="relative overflow-hidden rounded-3xl bg-brand-gradient px-6 py-12 text-center text-white sm:px-12" data-reveal>
+        <div class="pointer-events-none absolute inset-0 bg-hex opacity-60" aria-hidden="true"></div>
+        <div class="relative">
+            <h2 class="text-2xl text-white sm:text-3xl">Siap memesan bahan kimia?</h2>
+            <p class="mx-auto mt-3 max-w-xl text-white/75">Buat akun gratis untuk menyimpan keranjang, melakukan checkout, dan memantau seluruh pesanan Anda.</p>
+            <div class="mt-7 flex flex-wrap justify-center gap-3">
+                <a href="{{ route('register') }}" class="btn btn-light btn-lg">Daftar sekarang</a>
+                <a href="{{ route('login') }}" class="btn btn-outline-light btn-lg">Saya sudah punya akun</a>
+            </div>
+        </div>
+    </div>
+</section>
+@endguest
 @endsection

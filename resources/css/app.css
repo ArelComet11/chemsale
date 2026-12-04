@@ -1,3 +1,322 @@
+/*
+|--------------------------------------------------------------------------
+| ChemSale Design System
+|--------------------------------------------------------------------------
+| Satu sumber gaya untuk seluruh website customer (Tailwind v3 + komponen).
+| Panel admin Filament memakai token yang sama di public/css/chemsale-admin.css.
+|
+| Token warna disimpan sebagai kanal RGB agar bisa dipakai dengan opacity Tailwind
+| (mis. bg-surface/80). Nilai berganti otomatis ketika <html class="dark">.
+*/
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    :root {
+        /* Brand */
+        --cs-navy: 16 42 67;          /* #102A43 */
+        --cs-navy-deep: 11 31 51;     /* #0B1F33 */
+        --cs-blue: 22 119 184;        /* #1677B8 */
+        --cs-cyan: 22 184 201;        /* #16B8C9 */
+
+        /* Semantik — light */
+        --cs-canvas: 245 248 252;     /* #F5F8FC */
+        --cs-surface: 255 255 255;
+        --cs-surface-2: 240 245 250;
+        --cs-heading: 16 42 67;       /* #102A43 */
+        --cs-ink: 36 59 83;           /* #243B53 */
+        --cs-ink-muted: 82 103 127;   /* #52677F — #627D98 digelapkan sedikit agar kontras teks kecil >= 4.5:1 */
+        --cs-line: 226 232 240;       /* #E2E8F0 */
+        --cs-accent: 22 119 184;      /* #1677B8 */
+        --cs-accent-soft: 231 249 252;/* #E7F9FC */
+        --cs-success-soft: 225 245 236;
+        --cs-warning-soft: 253 242 222;
+        --cs-danger-soft: 252 231 231;
+        /* Warna teks status (kontras AA di atas putih & soft) */
+        --cs-success-ink: 14 122 78;   /* #0E7A4E */
+        --cs-warning-ink: 138 84 16;   /* #8A5410 */
+        --cs-danger-ink: 181 52 52;    /* #B53434 */
+
+        /* Spacing & radius & motion */
+        --cs-radius-sm: .5rem;
+        --cs-radius: .875rem;
+        --cs-radius-lg: 1.125rem;
+        --cs-ease: cubic-bezier(.2, .7, .2, 1);
+        --cs-fast: 150ms;
+        --cs-base: 250ms;
+        --cs-slow: 600ms;
+        --cs-nav-h: 4.5rem;
+
+        color-scheme: light;
+    }
+
+    .dark {
+        --cs-canvas: 13 26 40;        /* #0D1A28 — tidak hitam pekat */
+        --cs-surface: 19 37 56;       /* #132538 */
+        --cs-surface-2: 25 46 68;
+        --cs-heading: 241 246 251;
+        --cs-ink: 210 222 235;
+        --cs-ink-muted: 150 170 192;
+        --cs-line: 38 62 88;
+        --cs-accent: 63 199 214;      /* cyan lebih terang untuk kontras di gelap */
+        --cs-accent-soft: 20 58 76;
+        --cs-success-soft: 17 58 46;
+        --cs-warning-soft: 66 50 20;
+        --cs-danger-soft: 70 30 34;
+        --cs-success-ink: 74 214 150;
+        --cs-warning-ink: 246 196 110;
+        --cs-danger-ink: 245 128 128;
+
+        color-scheme: dark;
+    }
+
+    html {
+        -webkit-tap-highlight-color: transparent;
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(var(--cs-nav-h) + 1rem);
+    }
+
+    body {
+        @apply bg-canvas font-sans text-[0.9375rem] leading-relaxed text-ink antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-display font-bold tracking-tight text-heading;
+    }
+
+    a { @apply transition-colors duration-150; }
+
+    :focus-visible {
+        @apply outline-none ring-2 ring-brand-cyan ring-offset-2 ring-offset-canvas;
+    }
+
+    ::selection { background: rgb(var(--cs-cyan) / .22); }
+
+    [x-cloak] { display: none !important; }
+
+    img { @apply max-w-full; }
+}
+
+@layer components {
+    /* ---------- Layout ---------- */
+    .container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+    .section { @apply py-14 sm:py-20; }
+
+    .eyebrow {
+        @apply inline-flex items-center gap-2 rounded-full border border-brand-cyan/30 bg-brand-ice px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-brand-blue dark:bg-accent-soft dark:text-accent;
+    }
+    .section-title { @apply text-2xl sm:text-3xl; }
+    .section-lead { @apply mt-2 max-w-2xl text-ink-muted; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+        @apply relative inline-flex min-h-[2.75rem] select-none items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 text-sm font-semibold
+               transition duration-250 ease-smooth
+               focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-canvas
+               active:scale-[.97] disabled:pointer-events-none disabled:opacity-60;
+    }
+    .btn svg { @apply h-[1.15rem] w-[1.15rem] shrink-0; }
+    .btn-sm { @apply min-h-[2.25rem] rounded-lg px-3.5 text-[0.8125rem]; }
+    .btn-lg { @apply min-h-[3.25rem] rounded-2xl px-7 text-base; }
+    .btn-icon { @apply min-h-0 h-11 w-11 px-0; }
+
+    .btn-primary {
+        @apply bg-brand-gradient-soft text-white shadow-sm hover:-translate-y-0.5 hover:shadow-glow;
+    }
+    .btn-navy { @apply bg-navy text-white hover:-translate-y-0.5 hover:bg-navy-deep hover:shadow-lift dark:bg-brand-blue dark:hover:bg-brand-blue/90; }
+    .btn-secondary {
+        @apply border border-line bg-surface text-heading shadow-xs hover:-translate-y-0.5 hover:border-brand-blue/40 hover:text-brand-blue hover:shadow-card dark:hover:text-accent;
+    }
+    .btn-ghost { @apply text-ink hover:bg-surface-2 hover:text-heading; }
+    .btn-light { @apply bg-white text-navy shadow-sm hover:-translate-y-0.5 hover:shadow-lift; }
+    .btn-outline-light { @apply border border-white/30 text-white hover:border-white/60 hover:bg-white/10; }
+    .btn-danger { @apply bg-[#C23B3B] text-white hover:-translate-y-0.5 hover:bg-[#AD3333]; }
+    .btn-danger-ghost { @apply border border-danger/30 text-danger-ink hover:bg-danger-soft; }
+
+    /* Spinner di dalam tombol saat [data-loading] */
+    .btn .btn-spinner { @apply hidden h-4 w-4 animate-spin rounded-full border-2 border-current border-r-transparent; }
+    .btn[data-loading] .btn-spinner { @apply inline-block; }
+    .btn[data-loading] .btn-icon-default { @apply hidden; }
+
+    /* ---------- Forms ---------- */
+    .label { @apply mb-1.5 block text-sm font-semibold text-heading; }
+    .hint { @apply mt-1.5 text-xs text-ink-muted; }
+    .field-error { @apply mt-1.5 flex items-center gap-1 text-xs font-medium text-danger-ink; }
+
+    .input, .select, .textarea {
+        @apply block w-full rounded-xl border-line bg-surface px-3.5 py-2.5 text-sm text-heading shadow-xs placeholder:text-ink-muted/70
+               transition duration-150
+               focus:border-brand-blue focus:outline-none focus:ring-4 focus:ring-brand-cyan/15
+               dark:focus:border-accent;
+    }
+    .input-error { @apply border-danger/60 focus:border-danger focus:ring-danger/15; }
+    .checkbox { @apply h-4 w-4 rounded border-line bg-surface text-brand-blue focus:ring-brand-cyan/30; }
+
+    .input-group { @apply relative; }
+    .input-group > svg { @apply pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-ink-muted; }
+    .input-group > .input { @apply pl-11; }
+
+    /* ---------- Cards ---------- */
+    .card { @apply rounded-2xl border border-line bg-surface shadow-card; }
+    .card-body { @apply p-5 sm:p-6; }
+    .card-hover { @apply transition duration-250 ease-smooth hover:-translate-y-1 hover:border-brand-blue/30 hover:shadow-lift; }
+    .card-title { @apply text-base font-bold text-heading; }
+
+    /* ---------- Badges ---------- */
+    .badge { @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+    .badge-dot::before { content: ''; @apply h-1.5 w-1.5 rounded-full bg-current; }
+    .badge-neutral { @apply bg-surface-2 text-ink; }
+    .badge-info { @apply bg-brand-ice text-brand-blue dark:bg-accent-soft dark:text-accent; }
+    .badge-success { @apply bg-success-soft text-success-ink; }
+    .badge-warning { @apply bg-warning-soft text-warning-ink; }
+    .badge-danger { @apply bg-danger-soft text-danger-ink; }
+    .badge-navy { @apply bg-navy text-white dark:bg-brand-blue; }
+
+    /* ---------- Alerts / Toast ---------- */
+    .alert { @apply flex items-start gap-3 rounded-xl border px-4 py-3 text-sm; }
+    .alert svg { @apply mt-0.5 h-5 w-5 shrink-0; }
+    .alert-success { @apply border-success/25 bg-success-soft text-heading; }
+    .alert-danger { @apply border-danger/25 bg-danger-soft text-heading; }
+    .alert-warning { @apply border-warning/30 bg-warning-soft text-heading; }
+    .alert-info { @apply border-brand-blue/20 bg-brand-ice text-heading dark:bg-accent-soft; }
+
+    /* ---------- Tables ---------- */
+    .table-wrap { @apply overflow-x-auto rounded-2xl border border-line bg-surface shadow-card; }
+    .table { @apply w-full min-w-[36rem] text-left text-sm; }
+    .table thead th { @apply bg-surface-2 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-ink-muted; }
+    .table tbody td { @apply border-t border-line px-4 py-3.5 align-middle; }
+    .table tbody tr { @apply transition-colors duration-150 hover:bg-surface-2/60; }
+
+    /* ---------- Navigation ---------- */
+    .nav-link {
+        @apply relative rounded-lg px-3 py-2 text-sm font-medium text-ink transition hover:text-heading;
+    }
+    .nav-link::after {
+        content: '';
+        @apply absolute inset-x-3 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-brand-gradient-soft transition-transform duration-250 ease-smooth;
+    }
+    .nav-link:hover::after, .nav-link[aria-current='page']::after { @apply scale-x-100; }
+    .nav-link[aria-current='page'] { @apply text-heading; }
+
+    .dropdown-panel {
+        @apply rounded-2xl border border-line bg-surface p-1.5 shadow-lift;
+    }
+    .dropdown-item {
+        @apply flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm text-ink transition hover:bg-surface-2 hover:text-heading;
+    }
+    .dropdown-item svg { @apply h-[1.1rem] w-[1.1rem] text-ink-muted; }
+
+    /* ---------- Product card ---------- */
+    .product-card { @apply card card-hover flex h-full flex-col overflow-hidden; }
+    .product-media { @apply relative aspect-[4/3] overflow-hidden bg-surface-2; }
+    .product-media img { @apply h-full w-full object-cover transition duration-600 ease-smooth group-hover:scale-[1.06]; }
+
+    /* ---------- Skeleton ---------- */
+    .skeleton { @apply relative overflow-hidden rounded-lg bg-surface-2; }
+    .skeleton::after {
+        content: '';
+        @apply absolute inset-0 -translate-x-full;
+        background: linear-gradient(90deg, transparent, rgb(var(--cs-surface) / .7), transparent);
+        animation: shimmer 1.4s infinite;
+    }
+
+    /* ---------- Empty state ---------- */
+    .empty-state { @apply flex flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-surface px-6 py-14 text-center; }
+    .empty-state-icon { @apply mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-ice text-brand-blue dark:bg-accent-soft dark:text-accent; }
+    .empty-state-icon svg { @apply h-7 w-7; }
+
+    /* ---------- Prose (artikel) ---------- */
+    .prose-cs { @apply whitespace-pre-line text-base leading-8 text-ink; }
+
+    /* ---------- Stat card ---------- */
+    .stat-card { @apply card card-body flex items-start gap-4; }
+    .stat-icon { @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-xl; }
+    .stat-icon svg { @apply h-6 w-6; }
+}
+
+@layer utilities {
+    .text-gradient {
+        @apply bg-clip-text text-transparent;
+        background-image: linear-gradient(90deg, #7FE3EE 0%, #16B8C9 45%, #9ED8FF 100%);
+    }
+    .bg-grid {
+        background-image:
+            linear-gradient(rgb(255 255 255 / .05) 1px, transparent 1px),
+            linear-gradient(90deg, rgb(255 255 255 / .05) 1px, transparent 1px);
+        background-size: 32px 32px;
+    }
+    .bg-hex {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='64' viewBox='0 0 56 64'%3E%3Cpath d='M28 2 54 17v30L28 62 2 47V17z' fill='none' stroke='%2316B8C9' stroke-opacity='.12' stroke-width='1.2'/%3E%3C/svg%3E");
+        background-size: 56px 64px;
+    }
+    .scrollbar-none { scrollbar-width: none; }
+    .scrollbar-none::-webkit-scrollbar { display: none; }
+    .safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Animation system
+|--------------------------------------------------------------------------
+| - Fade-in halaman (body.cs-ready)
+| - Scroll reveal: [data-reveal] (+ [data-reveal-stagger] pada parent)
+| - Page loader dengan logo
+| Semua dinonaktifkan pada prefers-reduced-motion.
+*/
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+@keyframes cs-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cs-spin { to { transform: rotate(360deg); } }
+@keyframes cs-loader-out { to { opacity: 0; visibility: hidden; } }
+
+.cs-page { animation: cs-fade-in .45s var(--cs-ease) both; }
+
+.cs-reveal [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .7s var(--cs-ease), transform .7s var(--cs-ease);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+}
+.cs-reveal [data-reveal].is-visible { opacity: 1; transform: none; }
+/* Tanpa JS atau sebelum reveal siap: semua tetap terlihat */
+.no-js [data-reveal] { opacity: 1; transform: none; }
+
+/* Page loader — muncul hanya bila halaman lambat (>350ms), auto-hilang sebagai pengaman */
+.cs-loader {
+    position: fixed; inset: 0; z-index: 100;
+    display: grid; place-items: center;
+    background: rgb(var(--cs-canvas));
+    opacity: 0; visibility: hidden;
+    transition: opacity .35s var(--cs-ease), visibility .35s;
+    animation: cs-loader-out .01s 4s forwards;
+}
+.cs-loader.is-active { opacity: 1; visibility: visible; }
+.cs-loader-ring {
+    width: 64px; height: 64px; border-radius: 9999px;
+    border: 3px solid rgb(var(--cs-line));
+    border-top-color: rgb(var(--cs-cyan));
+    border-right-color: rgb(var(--cs-blue));
+    animation: cs-spin .9s linear infinite;
+}
+
+/* Progress bar tipis di atas halaman saat navigasi/submit */
+.cs-progress {
+    position: fixed; top: 0; left: 0; z-index: 101; height: 3px; width: 0;
+    background: linear-gradient(90deg, #1677B8, #16B8C9);
+    box-shadow: 0 0 10px rgb(22 184 201 / .6);
+    transition: width .4s var(--cs-ease), opacity .3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+    .cs-reveal [data-reveal],
+    [data-reveal] { opacity: 1; transform: none; }
+}

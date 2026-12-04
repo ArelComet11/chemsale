@@ -13,18 +13,18 @@ return new class extends Migration
     {
         // PENGAMAN: Gunakan config bawaan, jika null pakai nama tabel default (Hardcoded fallback)
         $tableNames = config('permission.table_names') ?? [
-            'roles'                 => 'roles',
-            'permissions'           => 'permissions',
+            'roles' => 'roles',
+            'permissions' => 'permissions',
             'model_has_permissions' => 'model_has_permissions',
-            'model_has_roles'       => 'model_has_roles',
-            'role_has_permissions'  => 'role_has_permissions',
+            'model_has_roles' => 'model_has_roles',
+            'role_has_permissions' => 'role_has_permissions',
         ];
 
         $columnNames = config('permission.column_names') ?? [
-            'role_pivot_key'        => 'role_id',
-            'permission_pivot_key'  => 'permission_id',
-            'model_morph_key'       => 'model_id',
-            'team_foreign_key'      => 'team_id',
+            'role_pivot_key' => 'role_id',
+            'permission_pivot_key' => 'permission_id',
+            'model_morph_key' => 'model_id',
+            'team_foreign_key' => 'team_id',
         ];
 
         $teams = config('permission.teams', false);
@@ -143,11 +143,11 @@ return new class extends Migration
     public function down(): void
     {
         $tableNames = config('permission.table_names') ?? [
-            'roles'                 => 'roles',
-            'permissions'           => 'permissions',
+            'roles' => 'roles',
+            'permissions' => 'permissions',
             'model_has_permissions' => 'model_has_permissions',
-            'model_has_roles'       => 'model_has_roles',
-            'role_has_permissions'  => 'role_has_permissions',
+            'model_has_roles' => 'model_has_roles',
+            'role_has_permissions' => 'role_has_permissions',
         ];
 
         Schema::dropIfExists($tableNames['role_has_permissions']);

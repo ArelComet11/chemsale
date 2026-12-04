@@ -27,10 +27,12 @@ class CartController extends Controller
         ]);
 
         $product = Product::findOrFail($data['product_id']);
-        abort_if($product->stok < $data['qty'], 422, 'Stok tidak mencukupi.');
+        abort_if($product->status !== 'aktif', 422, 'Produk tidak tersedia.');
 
         $cart = Cart::firstOrNew(['user_id' => $request->user()->id, 'product_id' => $data['product_id']]);
-        $cart->qty = ($cart->exists ? $cart->qty : 0) + $data['qty'];
+        $newQty = ($cart->exists ? $cart->qty : 0) + $data['qty'];
+        abort_if($product->stok < $newQty, 422, 'Stok tidak mencukupi.');
+        $cart->qty = $newQty;
         $cart->save();
 
         return response()->json($cart->load('product'), 201);

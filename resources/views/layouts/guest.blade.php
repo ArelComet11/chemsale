@@ -1,25 +1,63 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="no-js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Masuk') - ChemSale</title>
-    <link rel="stylesheet" href="{{ asset('vendor/bootstrap/css/bootstrap.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
-    <style>
-        body { background: linear-gradient(135deg,#1e40af,#16a34a); min-height:100vh; display:flex; align-items:center; }
-        .auth-card { max-width:420px; margin:auto; border:none; border-radius:1rem; box-shadow:0 10px 30px rgba(0,0,0,.2); }
-        .brand { font-weight:700; color:#1e40af; }
-    </style>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="theme-color" content="#102A43">
+    <title>@yield('title', 'Masuk') · ChemSale</title>
+    @include('partials.head-assets')
 </head>
-<body>
-<div class="container">
-    <div class="card auth-card p-4">
-        <div class="text-center mb-4">
-            <a href="{{ route('home') }}" class="text-decoration-none brand fs-3"><i class="bi bi-flask2 me-1"></i>ChemSale</a>
-        </div>
-        @yield('content')
+<body class="min-h-screen">
+    @include('partials.page-loader')
+    <x-ui.flash />
+
+    <div class="grid min-h-screen lg:grid-cols-2">
+        {{-- Panel brand --}}
+        <aside class="relative hidden overflow-hidden bg-brand-gradient text-white lg:flex lg:flex-col lg:justify-between lg:p-12">
+            <div class="pointer-events-none absolute inset-0 bg-grid" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute inset-0 bg-hex opacity-70" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute -right-32 top-1/3 h-96 w-96 rounded-full bg-brand-cyan/25 blur-3xl" aria-hidden="true"></div>
+
+            <a href="{{ route('home') }}" class="relative w-fit" aria-label="ChemSale — Beranda">
+                <x-brand.logo :on-dark="true" height="h-10" />
+            </a>
+
+            <div class="relative mx-auto w-full max-w-md animate-fade-in">
+                @include('partials.hero-illustration')
+            </div>
+
+            <div class="relative max-w-md">
+                <h2 class="font-display text-3xl font-extrabold text-white">Pengadaan bahan kimia, lebih sederhana.</h2>
+                <p class="mt-3 text-white/70">Kelola keranjang, pembayaran, dan status pesanan Anda di satu akun ChemSale.</p>
+            </div>
+        </aside>
+
+        {{-- Form --}}
+        <main class="relative flex flex-col px-5 py-8 sm:px-10">
+            <div class="flex items-center justify-between">
+                <a href="{{ route('home') }}" class="lg:invisible" aria-label="ChemSale — Beranda"><x-brand.logo height="h-9" /></a>
+                <div class="flex items-center gap-1">
+                    <a href="{{ route('home') }}" class="btn btn-ghost btn-sm"><x-heroicon-m-arrow-left /> Beranda</a>
+                    <button type="button" class="btn btn-ghost btn-icon !h-9 !w-9 !rounded-full" @click="$store.theme.toggle()" x-data aria-label="Ganti tema">
+                        <x-heroicon-o-moon class="dark:hidden" />
+                        <x-heroicon-o-sun class="hidden dark:block" />
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-1 items-center justify-center py-10">
+                <div class="cs-page w-full max-w-md">
+                    @hasSection('content')
+                        @yield('content')
+                    @else
+                        {{ $slot ?? '' }}
+                    @endif
+                </div>
+            </div>
+
+            <p class="text-center text-xs text-ink-muted">&copy; {{ date('Y') }} ChemSale</p>
+        </main>
     </div>
-</div>
 </body>
 </html>

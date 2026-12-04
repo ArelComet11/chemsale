@@ -14,11 +14,18 @@ class HomeController extends Controller
     public function index(): View
     {
         $categories = Category::withCount('products')->orderBy('nama_kategori')->get();
-        $produkTerbaru = Product::aktif()->latest()->take(8)->get();
-        $produkPopuler = Product::aktif()->where('is_populer', true)->take(8)->get();
+        $produkTerbaru = Product::with('category')->aktif()->latest()->take(8)->get();
+        $produkPopuler = Product::with('category')->aktif()->where('is_populer', true)->take(8)->get();
         $beritaTerbaru = Article::terbit()->orderByDesc('tanggal_terbit')->take(3)->get();
         $toko = Store::aktif()->first();
 
-        return view('web.home', compact('categories', 'produkTerbaru', 'produkPopuler', 'beritaTerbaru', 'toko'));
+        // Angka ringkas di hero — dihitung dari database, bukan angka statis.
+        $stats = [
+            'produk' => Product::aktif()->count(),
+            'kategori' => $categories->count(),
+            'toko' => Store::aktif()->count(),
+        ];
+
+        return view('web.home', compact('categories', 'produkTerbaru', 'produkPopuler', 'beritaTerbaru', 'toko', 'stats'));
     }
 }

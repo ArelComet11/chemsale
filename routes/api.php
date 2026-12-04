@@ -42,7 +42,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/orders', [OrderController::class, 'index']);
     Route::get('/orders/{id}', [OrderController::class, 'show']);
 
-    Route::middleware('role:admin,staff')->group(function () {
+    // Spatie memakai '|' sebagai pemisah role (koma = parameter guard).
+    Route::middleware('role:admin|staff')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index']);
         Route::apiResource('suppliers', SupplierController::class);
         Route::get('/customers', [CustomerController::class, 'index']);

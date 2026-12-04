@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasPublicImage;
+use Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -9,8 +11,8 @@ use Illuminate\Support\Str;
 
 class Product extends Model
 {
-    /** @use HasFactory<\Database\Factories\ProductFactory> */
-    use HasFactory, SoftDeletes;
+    /** @use HasFactory<ProductFactory> */
+    use HasFactory, HasPublicImage, SoftDeletes;
 
     protected $fillable = [
         'category_id',
@@ -63,19 +65,6 @@ class Product extends Model
     public function carts()
     {
         return $this->hasMany(Cart::class);
-    }
-
-    public function gambarUrl(): string
-    {
-        // PENTING: fallback ini SENGAJA diarahkan ke aset di server Laravel
-        // sendiri (public/images/product-placeholder.png), BUKAN ke layanan
-        // pihak ketiga seperti picsum.photos. Ini supaya gambar produk tetap
-        // muncul walau device (emulator/HP) tidak punya akses internet
-        // keluar sama sekali — cukup bisa menjangkau server lokal ini saja,
-        // yang mana sudah pasti bisa karena API lain juga lewat jalur yang sama.
-        return $this->gambar
-            ? asset('storage/'.$this->gambar)
-            : asset('images/product-placeholder.png');
     }
 
     public function scopeAktif($query)

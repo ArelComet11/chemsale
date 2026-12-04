@@ -2,41 +2,48 @@
 @section('title', 'Daftar')
 
 @section('content')
-<h5 class="text-center mb-4">Buat Akun Baru</h5>
+@include('auth.partials.heading', ['title' => 'Buat akun ChemSale', 'subtitle' => 'Daftar untuk mulai memesan bahan kimia secara online.', 'icon' => 'heroicon-o-user-plus'])
 
-<form method="POST" action="{{ route('register') }}">
+<form method="POST" action="{{ route('register') }}" class="space-y-4" data-loading-on-submit>
     @csrf
-    <div class="mb-3">
-        <label class="form-label">Nama Lengkap</label>
-        <input type="text" name="name" value="{{ old('name') }}" class="form-control @error('name') is-invalid @enderror" required autofocus>
-        @error('name') <div class="invalid-feedback">{{ $message }}</div> @enderror
+    <div>
+        <label for="name" class="label">Nama lengkap</label>
+        <input id="name" type="text" name="name" value="{{ old('name') }}" required autofocus autocomplete="name" class="input @error('name') input-error @enderror">
+        <x-ui.field-error name="name" />
     </div>
-    <div class="mb-3">
-        <label class="form-label">Email</label>
-        <input type="email" name="email" value="{{ old('email') }}" class="form-control @error('email') is-invalid @enderror" required>
-        @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
+    <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+            <label for="email" class="label">Email</label>
+            <input id="email" type="email" name="email" value="{{ old('email') }}" required autocomplete="username" class="input @error('email') input-error @enderror">
+            <x-ui.field-error name="email" />
+        </div>
+        <div>
+            <label for="phone" class="label">No. telepon <span class="font-normal text-ink-muted">(opsional)</span></label>
+            <input id="phone" type="tel" name="phone" value="{{ old('phone') }}" autocomplete="tel" class="input @error('phone') input-error @enderror">
+            <x-ui.field-error name="phone" />
+        </div>
     </div>
-    <div class="mb-3">
-        <label class="form-label">No. Telepon</label>
-        <input type="text" name="phone" value="{{ old('phone') }}" class="form-control @error('phone') is-invalid @enderror">
-        @error('phone') <div class="invalid-feedback">{{ $message }}</div> @enderror
+    <div>
+        <label for="address" class="label">Alamat <span class="font-normal text-ink-muted">(opsional)</span></label>
+        <textarea id="address" name="address" rows="2" autocomplete="street-address" class="textarea @error('address') input-error @enderror">{{ old('address') }}</textarea>
+        <x-ui.field-error name="address" />
     </div>
-    <div class="mb-3">
-        <label class="form-label">Alamat</label>
-        <textarea name="address" rows="2" class="form-control">{{ old('address') }}</textarea>
+    <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+            <label for="password" class="label">Password</label>
+            <input id="password" type="password" name="password" required autocomplete="new-password" class="input @error('password') input-error @enderror">
+            <x-ui.field-error name="password" />
+        </div>
+        <div>
+            <label for="password_confirmation" class="label">Konfirmasi password</label>
+            <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password" class="input">
+        </div>
     </div>
-    <div class="mb-3">
-        <label class="form-label">Password</label>
-        <input type="password" name="password" class="form-control @error('password') is-invalid @enderror" required>
-        @error('password') <div class="invalid-feedback">{{ $message }}</div> @enderror
-    </div>
-    <div class="mb-3">
-        <label class="form-label">Konfirmasi Password</label>
-        <input type="password" name="password_confirmation" class="form-control" required>
-    </div>
-    <button class="btn btn-primary w-100">Daftar</button>
-    <div class="text-center mt-3 small">
-        <a href="{{ route('login') }}">Sudah punya akun? Masuk</a>
-    </div>
+    <button type="submit" class="btn btn-primary btn-lg w-full">
+        <span class="btn-spinner"></span> Daftar
+    </button>
+    <p class="text-center text-sm text-ink-muted">
+        Sudah punya akun? <a href="{{ route('login') }}" class="font-semibold text-brand-blue hover:underline dark:text-accent">Masuk</a>
+    </p>
 </form>
 @endsection

@@ -2,33 +2,43 @@
 @section('title', 'Masuk')
 
 @section('content')
-<h5 class="text-center mb-4">Masuk ke Akun Anda</h5>
+@include('auth.partials.heading', ['title' => 'Selamat datang kembali', 'subtitle' => 'Masuk untuk melanjutkan belanja dan memantau pesanan Anda.', 'icon' => 'heroicon-o-arrow-right-end-on-rectangle'])
 
-@if(session('status'))
-<div class="alert alert-success small">{{ session('status') }}</div>
-@endif
-
-<form method="POST" action="{{ route('login') }}">
+<form method="POST" action="{{ route('login') }}" class="space-y-5" data-loading-on-submit x-data="{ show: false }">
     @csrf
-    <div class="mb-3">
-        <label class="form-label">Email</label>
-        <input type="email" name="email" value="{{ old('email') }}" class="form-control @error('email') is-invalid @enderror" required autofocus>
-        @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
+    <div>
+        <label for="email" class="label">Email</label>
+        <div class="input-group">
+            <x-heroicon-o-envelope />
+            <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username" class="input @error('email') input-error @enderror" placeholder="nama@perusahaan.com">
+        </div>
+        <x-ui.field-error name="email" />
     </div>
-    <div class="mb-3">
-        <label class="form-label">Password</label>
-        <input type="password" name="password" class="form-control @error('password') is-invalid @enderror" required>
-        @error('password') <div class="invalid-feedback">{{ $message }}</div> @enderror
+    <div>
+        <div class="flex items-center justify-between">
+            <label for="password" class="label">Password</label>
+            @if (Route::has('password.request'))
+                <a href="{{ route('password.request') }}" class="mb-1.5 text-xs font-semibold text-brand-blue hover:underline dark:text-accent">Lupa password?</a>
+            @endif
+        </div>
+        <div class="input-group">
+            <x-heroicon-o-lock-closed />
+            <input id="password" :type="show ? 'text' : 'password'" type="password" name="password" required autocomplete="current-password" class="input !pr-11 @error('password') input-error @enderror">
+            <button type="button" class="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-ink-muted hover:text-heading" @click="show = !show" :aria-label="show ? 'Sembunyikan password' : 'Tampilkan password'">
+                <x-heroicon-o-eye class="h-5 w-5" x-show="!show" />
+                <x-heroicon-o-eye-slash class="h-5 w-5" x-cloak x-show="show" />
+            </button>
+        </div>
+        <x-ui.field-error name="password" />
     </div>
-    <div class="form-check mb-3">
-        <input type="checkbox" name="remember" class="form-check-input" id="remember">
-        <label class="form-check-label" for="remember">Ingat saya</label>
-    </div>
-    <button class="btn btn-primary w-100">Masuk</button>
-    <div class="text-center mt-3 small">
-        <a href="{{ route('password.request') }}">Lupa password?</a>
-        <span class="mx-1">·</span>
-        <a href="{{ route('register') }}">Belum punya akun? Daftar</a>
-    </div>
+    <label for="remember" class="flex cursor-pointer items-center gap-2.5 text-sm text-ink">
+        <input id="remember" type="checkbox" name="remember" class="checkbox"> Ingat saya
+    </label>
+    <button type="submit" class="btn btn-primary btn-lg w-full">
+        <span class="btn-spinner"></span> Masuk
+    </button>
+    <p class="text-center text-sm text-ink-muted">
+        Belum punya akun? <a href="{{ route('register') }}" class="font-semibold text-brand-blue hover:underline dark:text-accent">Daftar gratis</a>
+    </p>
 </form>
 @endsection
